@@ -93,7 +93,7 @@ export const TeacherDashboard = () => {
             </Button>
             <Link
               href="/classes"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#007EEF] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0066cc] shadow-none border-none"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover shadow-none border-none"
               style={{ boxShadow: "none" }}
             >
               <Download className="h-3.5 w-3.5" /> Export

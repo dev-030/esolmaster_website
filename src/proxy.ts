@@ -13,11 +13,12 @@ const ADMIN_PATHS = [
   "/analysis",
   "/billing",
   "/packages",
+  "/mock-tests",
   "/perfomance",
   "/users",
 ];
 const TEACHER_PATHS = ["/profile_teacher", "/report", "/students"];
-const STUDENT_PATHS = ["/progress", "/tasks", "/notification"];
+const STUDENT_PATHS = ["/progress", "/tasks", "/notification", "/practice"];
 
 // Shared paths
 const ADMIN_TEACHER_PATHS = ["/assign-task", "/content-library"];
@@ -52,6 +53,8 @@ export async function proxy(request: NextRequest) {
   const isRoot = pathname === "/";
   const isAuthPage = AUTH_PAGES.includes(pathname);
 
+  if (isRoot) return NextResponse.next();
+
   // Unauthenticated flow
   if (!token) {
     if (refreshToken) {
@@ -68,8 +71,8 @@ export async function proxy(request: NextRequest) {
     const { payload } = await jwtVerify(token, secret);
     const role = payload.role as string;
 
-    // Authenticated users never see "/" or auth pages — push to dashboard
-    if (isRoot || isAuthPage) {
+    // Authenticated users skip sign-in and registration pages.
+    if (isAuthPage) {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
 

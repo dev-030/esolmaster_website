@@ -123,8 +123,8 @@ const PLAN_STYLES: Record<
   },
   PRO: {
     icon: Zap,
-    iconBg: "bg-[#007EEF]/10 border-[#007EEF]/20",
-    iconColor: "text-[#007EEF]",
+    iconBg: "bg-primary/10 border-primary/20",
+    iconColor: "text-primary",
   },
 };
 
@@ -354,7 +354,7 @@ const SubscriptionCard = ({
                 key={plan.id}
                 disabled={isPending}
                 onClick={() => handleCheckout(plan.id)}
-                className="w-full h-9 text-xs font-medium rounded-lg bg-[#007EEF] hover:bg-[#0066cc] text-white shadow-none transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full h-9 text-xs font-medium rounded-lg bg-primary hover:bg-primary-hover text-white shadow-none transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 style={{ boxShadow: "none" }}
               >
                 {isPending && checkoutPlanId === plan.id ? (
@@ -406,7 +406,7 @@ const SubscriptionCard = ({
             <button
               type="button"
               onClick={() => openUpgradeModal()}
-              className="text-xs font-medium text-[#007EEF] hover:underline cursor-pointer"
+              className="text-xs font-medium text-primary hover:underline cursor-pointer"
             >
               Compare plans
             </button>
@@ -416,7 +416,7 @@ const SubscriptionCard = ({
               size="sm"
               onClick={onManageBilling}
               disabled={isManagingBilling}
-              className="h-7 px-2 text-xs font-medium text-[#007EEF] hover:text-[#0066cc] hover:bg-[#007EEF]/10 rounded-md"
+              className="h-7 px-2 text-xs font-medium text-primary hover:text-primary-hover hover:bg-primary/10 rounded-md"
             >
               Manage
             </Button>

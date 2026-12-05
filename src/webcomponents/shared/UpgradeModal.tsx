@@ -44,8 +44,8 @@ const PLAN_STYLES: Record<
   },
   PRO: {
     icon: Zap,
-    iconBg: "bg-[#007EEF]/10 border-[#007EEF]/20",
-    iconColor: "text-[#007EEF]",
+    iconBg: "bg-primary/10 border-primary/20",
+    iconColor: "text-primary",
   },
 };
 
@@ -106,8 +106,8 @@ export const UpgradeModal = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[780px] w-full p-6 sm:p-7 rounded-[22px] border border-slate-200/80 bg-white shadow-xl max-h-[92vh] overflow-y-auto">
         <DialogHeader className="space-y-1.5 text-center items-center pb-2">
-          <div className="w-10 h-10 rounded-xl bg-[#007EEF]/10 border border-[#007EEF]/20 flex items-center justify-center text-[#007EEF] mb-1">
-            <Sparkles className="w-5 h-5 text-[#007EEF]" />
+          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-1">
+            <Sparkles className="w-5 h-5 text-primary" />
           </div>
           <DialogTitle className="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
             {title}
@@ -171,7 +171,7 @@ export const UpgradeModal = ({
                   className={cn(
                     "flex flex-col justify-between p-5 rounded-xl border transition-all relative group",
                     isPro
-                      ? "border-2 border-[#007EEF] bg-[#007EEF]/[0.02]"
+                      ? "border-2 border-primary bg-primary/[0.02]"
                       : "border-slate-200/70 bg-white hover:border-slate-300"
                   )}
                 >
@@ -199,7 +199,7 @@ export const UpgradeModal = ({
 
                       {/* Header Badges */}
                       {isPro ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#007EEF]/10 text-[#007EEF] border border-[#007EEF]/20 shrink-0">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 shrink-0">
                           Popular
                         </span>
                       ) : isCurrent ? (
@@ -283,7 +283,7 @@ export const UpgradeModal = ({
                       <Button
                         onClick={() => handleUpgrade(p.id)}
                         disabled={isPending}
-                        className="w-full h-9 text-xs font-medium rounded-lg bg-[#007EEF] hover:bg-[#0066cc] text-white shadow-none transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                        className="w-full h-9 text-xs font-medium rounded-lg bg-primary hover:bg-primary-hover text-white shadow-none transition-all cursor-pointer flex items-center justify-center gap-1.5"
                         style={{ boxShadow: "none" }}
                       >
                         {isPending && checkoutPlanId === p.id ? (

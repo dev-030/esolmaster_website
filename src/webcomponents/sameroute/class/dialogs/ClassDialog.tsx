@@ -336,7 +336,7 @@ export const ClassDialog = ({
             <Button
               type="submit"
               disabled={isSaving}
-              className="rounded-xl bg-[#007EEF] hover:bg-[#0066cc] text-white font-semibold text-xs h-9 px-4 border-none shadow-none"
+              className="rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-xs h-9 px-4 border-none shadow-none"
               style={{ boxShadow: "none" }}
             >
               {isSaving && <Loader2 className="w-4 h-4 animate-spin mr-1.5" />}

@@ -1,31 +1,17 @@
 import { ActivityType, RecentActivity } from "@/types/admin";
-import { Award, CheckCircle2, Clock, Inbox, TrendingUp } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Activity } from "lucide-react";
 
-const getActivityIcon = (type: ActivityType) => {
-  switch (type) {
-    case "TASK_COMPLETED":
-      return <CheckCircle2 size={15} className="text-emerald-600" />;
-    case "LEVEL_UP":
-      return <TrendingUp size={15} className="text-primary" />;
-    case "BADGE_EARNED":
-      return <Award size={15} className="text-amber-600" />;
-    default:
-      return <Clock size={15} className="text-slate-400" />;
-  }
+const DOT: Record<string, string> = {
+  TASK_COMPLETED: "bg-mark-green",
+  LEVEL_UP: "bg-primary",
+  BADGE_EARNED: "bg-amber-500",
 };
 
-const getActivityBgColor = (type: ActivityType) => {
-  switch (type) {
-    case "TASK_COMPLETED":
-      return "bg-emerald-50 border-emerald-200/60";
-    case "LEVEL_UP":
-      return "bg-primary/10 border-primary/25";
-    case "BADGE_EARNED":
-      return "bg-amber-50 border-amber-200/60";
-    default:
-      return "bg-slate-100 border-slate-200/60";
-  }
+const LABEL: Record<string, string> = {
+  TASK_COMPLETED: "Completed an activity",
+  LEVEL_UP: "Levelled up",
+  BADGE_EARNED: "Earned a badge",
 };
 
 export const RecentActivityPanel = ({
@@ -36,75 +22,54 @@ export const RecentActivityPanel = ({
   isLoading?: boolean;
 }) => {
   return (
-    <div className="flex h-full flex-col gap-4 rounded-xl border border-slate-200/70 bg-white p-4 sm:p-5 shadow-none">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div className="flex items-center gap-2.5">
-          <div className="h-7 w-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-            <Clock className="w-4 h-4" />
-          </div>
-          <h3 className="text-sm sm:text-[15px] font-semibold text-slate-900">
-            Recent Activity
-          </h3>
-        </div>
+    <section aria-labelledby="activity-heading" className="flex h-full flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
+      <div className="flex items-center gap-2.5 border-b border-shell-border px-5 py-4">
+        <Activity strokeWidth={1.75} className="h-[18px] w-[18px] text-shell-muted" />
+        <h2 id="activity-heading" className="text-sm font-semibold text-shell-ink">Recent learner activity</h2>
       </div>
 
-      {/* Activity list */}
-      <div className="flex flex-col gap-3.5 flex-1 min-h-[220px]">
+      <div className="min-h-[220px] flex-1 px-5 py-4">
         {isLoading ? (
           [1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-start gap-3">
-              <Skeleton className="h-8 w-8 rounded-lg bg-slate-100 shrink-0" />
-              <div className="flex-1 flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <Skeleton className="h-3.5 w-24 bg-slate-100" />
-                  <Skeleton className="h-4 w-12 rounded-md bg-slate-100" />
-                </div>
-                <Skeleton className="h-3 w-44 bg-slate-100" />
+            <div key={i} className="mb-5 flex gap-3">
+              <Skeleton className="mt-1 h-2.5 w-2.5 rounded-full bg-shell-ink/10" />
+              <div className="flex flex-1 flex-col gap-1.5">
+                <Skeleton className="h-3.5 w-24 bg-shell-ink/10" />
+                <Skeleton className="h-3 w-44 bg-shell-ink/10" />
               </div>
             </div>
           ))
         ) : activities.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2.5 py-12 text-center my-auto">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500 border border-slate-200/60">
-              <Inbox className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs sm:text-[13px] font-semibold text-slate-800">No recent activity</p>
-              <p className="text-xs text-slate-400 mt-0.5">Platform updates will appear here.</p>
-            </div>
+          <div className="flex flex-col items-center py-10 text-center">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-shell-subtle text-shell-muted">
+              <Activity strokeWidth={1.75} className="h-5 w-5" />
+            </span>
+            <p className="mt-3 text-sm font-semibold text-shell-ink">No learner activity yet</p>
+            <p className="mt-1 max-w-xs text-ui text-shell-muted">Finished activities, new levels and badges will show here.</p>
           </div>
         ) : (
-          activities.map((activity) => (
-            <div key={activity.id} className="flex items-start gap-3">
-              <div
-                className={`h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 ${getActivityBgColor(activity.type)}`}
-              >
-                {getActivityIcon(activity.type)}
-              </div>
-
-              <div className="flex-1 flex flex-col gap-0.5 min-w-0">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs sm:text-[13px] font-semibold text-slate-900 truncate">
-                    {activity.name}
-                  </span>
+          // A timeline: the rule on the left joins each event to the next.
+          <ol className="relative ml-1 border-l border-shell-border">
+            {activities.map((activity) => (
+              <li key={activity.id} className="relative pb-5 pl-5 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-shell-surface ${DOT[activity.type as ActivityType] || "bg-shell-muted"}`}
+                />
+                <p className="flex items-baseline justify-between gap-3">
+                  <span className="truncate text-ui font-semibold text-shell-ink">{activity.name}</span>
                   {activity.xpEarned > 0 && (
-                    <span className="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-md shrink-0">
-                      +{activity.xpEarned} XP
-                    </span>
+                    <span className="shrink-0 tabular-nums text-xs font-semibold text-emerald-700 dark:text-emerald-400">+{activity.xpEarned} XP</span>
                   )}
-                </div>
-                <span className="text-xs text-slate-500 leading-snug line-clamp-2">
-                  {activity.message}
-                </span>
-                <span className="text-[11px] text-slate-400 capitalize mt-0.5">
-                  {activity.type.toLowerCase().replace("_", " ")}
-                </span>
-              </div>
-            </div>
-          ))
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-shell-muted line-clamp-2">
+                  {activity.message || LABEL[activity.type] || "Activity"}
+                </p>
+              </li>
+            ))}
+          </ol>
         )}
       </div>
-    </div>
+    </section>
   );
 };

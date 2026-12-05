@@ -28,6 +28,45 @@ export const addQuestions = async (taskId: string, questions: any[]) => {
   return data;
 };
 
+export const generateSpeech = async (
+  text: string,
+  voice: string,
+  force = false,
+  speed = 1,
+  style: string = "normal",
+) => {
+  const { data } = await axios.post('/tasks/audio/generate', {
+    text,
+    voice,
+    force,
+    speed,
+    style,
+  });
+  return data as { audioUrl: string; voice: string; modelRevision: string; cacheHit: boolean };
+};
+
+/** A conversation: each line in its own voice, returned as one recording. */
+export const generateDialogue = async (
+  lines: { text: string; voice: string }[],
+  force = false,
+  speed = 1,
+  style: string = "normal",
+) => {
+  const { data } = await axios.post('/tasks/audio/dialogue', { lines, force, speed, style });
+  return data as { audioUrl: string; voice: string; modelRevision: string; cacheHit: boolean };
+};
+
+/** Draft audio: WAV made by the server but not uploaded. The mock builder uploads it on save. */
+export const generateDraftSpeech = async (text: string, voice: string, speed = 1, style = "normal") => {
+  const { data } = await axios.post('/tasks/audio/generate', { text, voice, speed, style, draft: true }, { responseType: 'blob' });
+  return data as Blob;
+};
+
+export const generateDraftDialogue = async (lines: { text: string; voice: string }[], speed = 1, style = "normal") => {
+  const { data } = await axios.post('/tasks/audio/dialogue', { lines, speed, style, draft: true }, { responseType: 'blob' });
+  return data as Blob;
+};
+
 export const getTaskWords = async (taskId: string, search?: string) => {
   const params = search ? { search } : {};
   const { data } = await axios.get(`/tasks/${taskId}/words`, { params });

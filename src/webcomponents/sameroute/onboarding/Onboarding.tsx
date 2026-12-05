@@ -143,7 +143,7 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50/60 relative overflow-hidden px-4 py-8 sm:py-12">
       {/* Ambient background glow matching the brand electric blue */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[360px] bg-linear-to-b from-[#007EEF]/10 via-[#007EEF]/3 to-transparent blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[360px] bg-linear-to-b from-primary/10 via-primary/3 to-transparent blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[260px] bg-linear-to-t from-slate-200/50 to-transparent blur-2xl pointer-events-none -z-10" />
 
       {/* Card Container */}
@@ -156,7 +156,7 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
               className="h-9 w-auto object-contain"
             />
           </div>
-          <div className="w-11 h-11 bg-[#007EEF]/10 border border-[#007EEF]/20 rounded-xl flex items-center justify-center mb-3 text-[#007EEF]">
+          <div className="w-11 h-11 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center mb-3 text-primary">
             <Sparkles className="w-5 h-5" />
           </div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
@@ -180,11 +180,11 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
                 Username
               </label>
               <div className="relative group">
-                <AtSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#007EEF] transition-colors pointer-events-none" />
+                <AtSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary transition-colors pointer-events-none" />
                 <Input
                   id="username"
                   placeholder="e.g. alex_smith"
-                  className="pl-10 pr-24 h-10 text-xs sm:text-sm rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none transition-all placeholder:text-slate-400"
+                  className="pl-10 pr-24 h-10 text-xs sm:text-sm rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none transition-all placeholder:text-slate-400"
                   {...studentForm.register("username")}
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -219,7 +219,7 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
                 usernameStatus !== "available" ||
                 isCompleteProfilePending
               }
-              className="w-full h-10.5 rounded-xl bg-[#007EEF] hover:bg-[#0066cc] text-white font-medium text-xs sm:text-sm border-none shadow-none active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+              className="w-full h-10.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-medium text-xs sm:text-sm border-none shadow-none active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
               style={{ boxShadow: "none" }}
             >
               {isCompleteProfilePending ? (
@@ -246,11 +246,11 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
                 Subject / Specialization
               </label>
               <div className="relative group">
-                <BookOpen className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#007EEF] transition-colors pointer-events-none" />
+                <BookOpen className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary transition-colors pointer-events-none" />
                 <Input
                   id="subject"
                   placeholder="e.g. English Grammar, IELTS"
-                  className="pl-10 h-10 text-xs sm:text-sm rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none transition-all placeholder:text-slate-400"
+                  className="pl-10 h-10 text-xs sm:text-sm rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none transition-all placeholder:text-slate-400"
                   {...teacherForm.register("subject")}
                 />
               </div>
@@ -266,11 +266,11 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
                 Institution / School
               </label>
               <div className="relative group">
-                <School className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#007EEF] transition-colors pointer-events-none" />
+                <School className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary transition-colors pointer-events-none" />
                 <Input
                   id="institution"
                   placeholder="e.g. Oxford Learning Center"
-                  className="pl-10 h-10 text-xs sm:text-sm rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none transition-all placeholder:text-slate-400"
+                  className="pl-10 h-10 text-xs sm:text-sm rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none transition-all placeholder:text-slate-400"
                   {...teacherForm.register("institution")}
                 />
               </div>
@@ -289,7 +289,7 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
                 id="bio"
                 rows={3}
                 placeholder="Tell students about your teaching experience..."
-                className="w-full rounded-lg border border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none transition-all placeholder:text-slate-400 text-xs sm:text-sm p-3 resize-none outline-none"
+                className="w-full rounded-lg border border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none transition-all placeholder:text-slate-400 text-xs sm:text-sm p-3 resize-none outline-none"
                 {...teacherForm.register("bio")}
               />
               {teacherForm.formState.errors.bio && (
@@ -304,7 +304,7 @@ export const Onboarding = ({ role }: { role: "teacher" | "student" }) => {
               disabled={
                 !teacherForm.formState.isValid || isCompleteProfilePending
               }
-              className="w-full h-10.5 rounded-xl bg-[#007EEF] hover:bg-[#0066cc] text-white font-medium text-xs sm:text-sm border-none shadow-none active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:pointer-events-none mt-2"
+              className="w-full h-10.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-medium text-xs sm:text-sm border-none shadow-none active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:pointer-events-none mt-2"
               style={{ boxShadow: "none" }}
             >
               {isCompleteProfilePending ? (

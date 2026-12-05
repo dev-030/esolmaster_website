@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { useChangePasswordMutation } from "@/api/auth";
 
 const inputCls =
-  "h-9 rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none text-sm pr-10";
+  "h-9 rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none text-sm pr-10";
 
 export const Security = () => {
   const { mutateAsync: changePassword, isPending } = useChangePasswordMutation();
@@ -129,7 +129,7 @@ export const Security = () => {
         <Button
           onClick={handleUpdate}
           disabled={isPending}
-          className="text-xs h-9 rounded-lg gap-2 bg-[#007EEF] hover:bg-[#0066cc] text-white shadow-none border-none"
+          className="text-xs h-9 rounded-lg gap-2 bg-primary hover:bg-primary-hover text-white shadow-none border-none"
           style={{ boxShadow: "none" }}
         >
           {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

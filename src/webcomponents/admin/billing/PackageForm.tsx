@@ -140,7 +140,7 @@ export const PackageDialog = ({
   const getTierIcon = (type: PlanType) => {
     switch (type) {
       case "PRO":
-        return <Sparkles className="w-5 h-5 text-[#007EEF]" />;
+        return <Sparkles className="w-5 h-5 text-primary" />;
       case "BASIC":
         return <Star className="w-5 h-5 text-blue-600" />;
       default:
@@ -336,7 +336,7 @@ export const PackageDialog = ({
             size="sm"
             onClick={handleSave}
             disabled={isPending}
-            className="h-9 px-5 rounded-xl text-xs font-semibold bg-[#007EEF] hover:bg-[#0066cc] text-white shadow-none gap-2 cursor-pointer"
+            className="h-9 px-5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-hover text-white shadow-none gap-2 cursor-pointer"
             style={{ boxShadow: "none" }}
           >
             {isPending ? (

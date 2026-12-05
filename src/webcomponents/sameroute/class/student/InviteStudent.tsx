@@ -191,7 +191,7 @@ export const InviteStudentDialog = ({ open, onOpenChange }: Props) => {
                     `Your ${planType} plan allows up to ${maxStudents} students per class. Upgrade to enroll more students.`
                   );
                 }}
-                className="font-bold text-[#007EEF] hover:underline cursor-pointer ml-2 shrink-0"
+                className="font-bold text-primary hover:underline cursor-pointer ml-2 shrink-0"
               >
                 Upgrade Plan
               </button>

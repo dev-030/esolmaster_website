@@ -15,7 +15,7 @@ const getInitials = (name: string) =>
   name.split(" ").filter(Boolean).map((n) => n[0]).join("").toUpperCase();
 
 const inputCls =
-  "h-9 rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none text-sm disabled:opacity-60 disabled:cursor-default";
+  "h-9 rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none text-sm disabled:opacity-60 disabled:cursor-default";
 
 export const EditProfile = () => {
   const { data: profile, isLoading } = useGetMyProfileQuery();
@@ -141,7 +141,7 @@ export const EditProfile = () => {
           <Button
             onClick={handleSave}
             disabled={saving}
-            className="text-xs h-9 rounded-lg gap-2 bg-[#007EEF] hover:bg-[#0066cc] text-white shadow-none border-none"
+            className="text-xs h-9 rounded-lg gap-2 bg-primary hover:bg-primary-hover text-white shadow-none border-none"
             style={{ boxShadow: "none" }}
           >
             {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

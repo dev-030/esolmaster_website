@@ -134,7 +134,7 @@ export const Class = () => {
                   }
                   setClassDialog({ open: true, initial: null });
                 }}
-                className="gap-2 bg-[#007EEF] hover:bg-[#0066cc] text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none cursor-pointer"
+                className="gap-2 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none cursor-pointer"
                 style={{ boxShadow: "none" }}
               >
                 <Plus className="w-4 h-4" />
@@ -144,7 +144,7 @@ export const Class = () => {
           ) : (
             <Button
               onClick={() => setJoinOpen(true)}
-              className="gap-2 bg-[#007EEF] hover:bg-[#0066cc] text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none"
+              className="gap-2 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none"
               style={{ boxShadow: "none" }}
             >
               <LogIn className="w-4 h-4" />
@@ -189,7 +189,7 @@ export const Class = () => {
             isTeacher ? (
               <Button
                 onClick={() => setClassDialog({ open: true, initial: null })}
-                className="gap-2 bg-[#007EEF] hover:bg-[#0066cc] text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none"
+                className="gap-2 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none"
                 style={{ boxShadow: "none" }}
               >
                 <Plus className="w-4 h-4" /> New Class
@@ -197,7 +197,7 @@ export const Class = () => {
             ) : (
               <Button
                 onClick={() => setJoinOpen(true)}
-                className="gap-2 bg-[#007EEF] hover:bg-[#0066cc] text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none"
+                className="gap-2 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl h-9 px-4 text-xs border-none shadow-none"
                 style={{ boxShadow: "none" }}
               >
                 <LogIn className="w-4 h-4" /> Join Class

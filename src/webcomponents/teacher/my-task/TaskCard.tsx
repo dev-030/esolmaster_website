@@ -45,22 +45,22 @@ const TASK_TYPE_CONFIG: Record<
   [TaskType.READING]: {
     label: "Reading",
     icon: BookOpen,
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200/70",
+    badge: "bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30",
   },
   [TaskType.WRITING]: {
     label: "Writing",
     icon: PenTool,
-    badge: "bg-purple-50 text-purple-700 border-purple-200/70",
+    badge: "bg-purple-50 text-purple-700 border-purple-200/70 dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/30",
   },
   [TaskType.LISTENING]: {
     label: "Listening",
     icon: Headphones,
-    badge: "bg-cyan-50 text-cyan-700 border-cyan-200/70",
+    badge: "bg-cyan-50 text-cyan-700 border-cyan-200/70 dark:bg-cyan-500/10 dark:text-cyan-300 dark:border-cyan-500/30",
   },
   [TaskType.SPEAKING]: {
     label: "Speaking",
     icon: Mic,
-    badge: "bg-rose-50 text-rose-700 border-rose-200/70",
+    badge: "bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30",
   },
   [TaskType.GRAMMAR]: {
     label: "Grammar",
@@ -70,16 +70,16 @@ const TASK_TYPE_CONFIG: Record<
   [TaskType.VOCABULARY]: {
     label: "Vocabulary",
     icon: Languages,
-    badge: "bg-amber-50 text-amber-700 border-amber-200/70",
+    badge: "bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30",
   },
 };
 
 const TASK_STATUS_CONFIG: Record<string, { label: string; className: string }> = {
-  DRAFT: { label: "Draft", className: "border-amber-200/70 bg-amber-50 text-amber-700" },
-  PENDING_APPROVAL: { label: "Pending review", className: "border-violet-200/70 bg-violet-50 text-violet-700" },
-  APPROVED: { label: "Published", className: "border-emerald-200/70 bg-emerald-50 text-emerald-700" },
-  ARCHIVED: { label: "Archived", className: "border-slate-200/70 bg-slate-100 text-slate-600" },
-  REJECTED: { label: "Rejected", className: "border-red-200/70 bg-red-50 text-red-700" },
+  DRAFT: { label: "Draft", className: "border-amber-200/70 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300" },
+  PENDING_APPROVAL: { label: "Pending review", className: "border-violet-200/70 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300" },
+  APPROVED: { label: "Published", className: "border-emerald-200/70 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" },
+  ARCHIVED: { label: "Archived", className: "border-shell-border bg-shell-subtle text-shell-secondary" },
+  REJECTED: { label: "Rejected", className: "border-red-200/70 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300" },
 };
 
 // ── Link logic ────────────────────────────────────────────────────────────────
@@ -141,7 +141,7 @@ export const TaskCard = ({ task }: { task: Task }) => {
   return (
     <div 
       onClick={() => href && router.push(href)}
-      className="relative group flex flex-col justify-between p-4 bg-white border border-slate-200/70 rounded-xl hover:border-slate-300 transition-colors h-full overflow-hidden gap-2.5 min-h-[120px] cursor-pointer"
+      className="relative group flex flex-col justify-between p-4 bg-shell-surface border border-shell-border rounded-xl hover:border-primary/30 transition-colors h-full overflow-hidden gap-2.5 min-h-[120px] cursor-pointer"
     >
       {/* Top row: Badges + Delete action */}
       <div className="flex items-start justify-between gap-2 relative z-10">
@@ -157,14 +157,14 @@ export const TaskCard = ({ task }: { task: Task }) => {
           </span>
 
           {awardingBody && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/70 text-[10px] font-medium">
-              <Award className="w-2.5 h-2.5 text-slate-500" />
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-shell-subtle text-shell-secondary border border-shell-border text-[10px] font-medium">
+              <Award className="w-2.5 h-2.5 text-shell-muted" />
               {awardingBody}
             </span>
           )}
 
           {entryLevel && (
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200/60 text-[10px] font-medium">
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-shell-subtle text-shell-secondary border border-shell-border text-[10px] font-medium">
               {entryLevel.replace("ENTRY", "Entry ").replace("LEVEL", "Level ")}
             </span>
           )}
@@ -177,8 +177,8 @@ export const TaskCard = ({ task }: { task: Task }) => {
           )}
 
           {task.isPremium && isTeacher && !isTaskAllowed && (
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-medium" title="Upgrade plan to unlock">
-              <Lock className="w-2.5 h-2.5 text-slate-500" />
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-shell-subtle text-shell-secondary border border-shell-border text-[10px] font-medium" title="Upgrade plan to unlock">
+              <Lock className="w-2.5 h-2.5 text-shell-muted" />
               Locked
             </span>
           )}
@@ -193,7 +193,7 @@ export const TaskCard = ({ task }: { task: Task }) => {
             <Button
               variant="outline"
               size="sm"
-              className="h-6 text-[10px] px-2 rounded-md border border-slate-200/80 font-medium"
+              className="h-6 text-[10px] px-2 rounded-md border border-shell-border font-medium"
               onClick={handleApprove}
               disabled={isPending || task.status !== "PENDING_APPROVAL"}
             >
@@ -209,7 +209,7 @@ export const TaskCard = ({ task }: { task: Task }) => {
               router.push(previewHref);
             }}
             title="Preview Activity"
-            className="h-7 w-7 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors"
+            className="h-7 w-7 text-shell-muted hover:text-shell-secondary hover:bg-shell-subtle rounded-lg cursor-pointer transition-colors"
           >
             <Eye className="w-3.5 h-3.5" />
           </Button>
@@ -226,16 +226,16 @@ export const TaskCard = ({ task }: { task: Task }) => {
                     variant="ghost"
                     size="icon"
                     disabled={isDeleting}
-                    className="h-7 w-7 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer transition-colors"
+                    className="h-7 w-7 text-shell-muted hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg cursor-pointer transition-colors"
                   />
                 }
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </AlertDialogTrigger>
-              <AlertDialogContent onClick={(e) => e.stopPropagation()} className="rounded-xl border border-slate-200/70 bg-white p-5 sm:p-6 shadow-none">
+              <AlertDialogContent onClick={(e) => e.stopPropagation()} className="rounded-xl border border-shell-border bg-shell-surface p-5 sm:p-6 shadow-none">
                 <AlertDialogHeader>
-                  <AlertDialogTitle className="text-base font-semibold text-slate-900">Are you absolutely sure?</AlertDialogTitle>
-                  <AlertDialogDescription className="text-xs sm:text-[13px] text-slate-500">
+                  <AlertDialogTitle className="text-base font-semibold text-shell-ink">Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription className="text-xs sm:text-[13px] text-shell-muted">
                     This action cannot be undone. This will permanently delete the task
                     and remove it from all assigned classes.
                   </AlertDialogDescription>
@@ -247,7 +247,7 @@ export const TaskCard = ({ task }: { task: Task }) => {
                       e.stopPropagation();
                       setIsAlertOpen(false);
                     }}
-                    className="h-9 px-3.5 rounded-lg border border-slate-200/80 bg-white text-slate-700 text-xs sm:text-[13px] font-medium hover:bg-slate-50 shadow-none cursor-pointer"
+                    className="h-9 px-3.5 rounded-lg border border-shell-border bg-shell-surface text-shell-secondary text-xs sm:text-[13px] font-medium hover:bg-shell-subtle shadow-none cursor-pointer"
                   >
                     Cancel
                   </AlertDialogCancel>
@@ -275,20 +275,20 @@ export const TaskCard = ({ task }: { task: Task }) => {
 
       {/* Middle row: Activity Title */}
       <div className="relative z-10 my-0.5">
-        <h4 className="text-[13px] font-semibold text-slate-900 group-hover:text-primary transition-colors leading-snug line-clamp-2" title={task.title}>
+        <h4 className="text-[13px] font-semibold text-shell-ink group-hover:text-primary transition-colors leading-snug line-clamp-2" title={task.title}>
           {task.title}
         </h4>
       </div>
 
       {/* Bottom row: Classes info */}
-      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 relative z-10 pt-2 border-t border-slate-100">
-        <School className="w-3 h-3 shrink-0 text-slate-400" />
+      <div className="flex items-center gap-1.5 text-[11px] text-shell-muted relative z-10 pt-2 border-t border-shell-border">
+        <School className="w-3 h-3 shrink-0 text-shell-muted" />
         {classes.length > 0 ? (
-          <span className="text-slate-600 font-medium truncate text-[11px]">
+          <span className="text-shell-secondary font-medium truncate text-[11px]">
             {classes.map(c => c.name).join(", ")}
           </span>
         ) : (
-          <span className="text-slate-400 text-[11px]">No classes assigned</span>
+          <span className="text-shell-muted text-[11px]">No classes assigned</span>
         )}
       </div>
     </div>

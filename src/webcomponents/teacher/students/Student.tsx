@@ -137,7 +137,7 @@ export const StudentsTeacher = () => {
             placeholder="Search by name, email or class…"
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
-            className="pl-9 h-9 rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-[#007EEF]/40 focus:bg-white focus:border-[#007EEF] focus-visible:border-[#007EEF] focus-visible:ring-3 focus-visible:ring-[#007EEF]/15 shadow-none text-sm"
+            className="pl-9 h-9 rounded-lg border-blue-100 bg-blue-50/30 hover:bg-blue-50/50 hover:border-primary/40 focus:bg-white focus:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 shadow-none text-sm"
           />
         </div>
       </div>

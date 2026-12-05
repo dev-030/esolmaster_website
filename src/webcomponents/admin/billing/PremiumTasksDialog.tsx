@@ -194,7 +194,7 @@ export const PremiumTasksDialog = ({
             onClick={handleAttach}
             disabled={!selected.length || attaching}
             size="sm"
-            className="h-9 px-5 rounded-xl text-xs font-semibold bg-[#007EEF] hover:bg-[#0066cc] text-white shadow-none gap-1.5 cursor-pointer"
+            className="h-9 px-5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-hover text-white shadow-none gap-1.5 cursor-pointer"
             style={{ boxShadow: "none" }}
           >
             {attaching && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

@@ -388,17 +388,17 @@ export const LocalTaskPreview = ({
           <div className="lg:col-span-6 flex flex-col gap-3 sticky top-4 max-h-[75vh] overflow-y-auto pr-1">
             <div className="bg-white rounded-xl border border-slate-200/70 shadow-none overflow-hidden flex flex-col">
               {/* Task Section Banner */}
-              <div className="px-5 py-3.5 bg-white border-b border-slate-100 text-slate-800 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-6 px-2.5 rounded-lg bg-primary text-white text-[11px] font-semibold flex items-center shadow-none">
+              <div className="px-5 py-3.5 bg-white border-b border-slate-100 text-slate-800 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span className="min-h-6 py-1 px-2.5 rounded-lg bg-primary text-white text-[11px] leading-snug font-semibold flex items-center shadow-none">
                     {activeSection.title || "Task 1"}
                   </span>
-                  <span className="text-xs font-medium text-slate-600 truncate max-w-[280px]">
+                  <span className="text-xs font-medium text-slate-600 leading-snug min-w-0">
                     {activeSection.instruction || "Read the text and answer questions."}
                   </span>
                 </div>
                 {activeSection.stimulusType === "IMAGE" && (
-                  <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1 text-xs text-slate-700 shadow-none">
+                  <div className="flex shrink-0 items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1 text-xs text-slate-700 shadow-none">
                     <button
                       type="button"
                       onClick={() => setImageZoom((z) => Math.max(0.5, z - 0.25))}
@@ -564,7 +564,7 @@ export const LocalTaskPreview = ({
             {/* Task Banner */}
             {activeSection?.title && (
               <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-                <span className="h-6 px-2.5 rounded-lg bg-primary text-white text-[11px] font-semibold flex items-center shadow-none">
+                <span className="min-h-6 py-1 px-2.5 rounded-lg bg-primary text-white text-[11px] leading-snug font-semibold flex items-center shadow-none">
                   {activeSection.title}
                 </span>
                 {activeSection.instruction && (

@@ -37,12 +37,12 @@ export function RichTextEditor({ value, onChange, placeholder, className = "" }:
   ];
 
   return (
-    <div className={`rich-text-editor bg-white rounded-md border border-slate-200 ${className}`}>
+    <div className={`rich-text-editor bg-shell-surface rounded-md border border-shell-border ${className}`}>
       <style dangerouslySetInnerHTML={{__html: `
         .ql-toolbar.ql-snow {
           border: none !important;
-          border-bottom: 1px solid #e2e8f0 !important;
-          background: #f8fafc;
+          border-bottom: 1px solid var(--shell-border) !important;
+          background: var(--shell-subtle);
           padding: 8px !important;
           border-top-left-radius: 6px;
           border-top-right-radius: 6px;
@@ -59,11 +59,13 @@ export function RichTextEditor({ value, onChange, placeholder, className = "" }:
         }
         .ql-editor.ql-blank::before {
           font-style: normal;
-          color: #94a3b8;
+          color: var(--shell-muted);
         }
         .ql-snow .ql-picker-options {
           border-radius: 6px;
-          border: 1px solid #e2e8f0 !important;
+          border: 1px solid var(--shell-border) !important;
+          background: var(--shell-surface);
+          color: var(--shell-ink);
           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
           padding: 4px 0 !important;
         }
@@ -79,8 +81,12 @@ export function RichTextEditor({ value, onChange, placeholder, className = "" }:
           padding: 4px 12px !important;
         }
         .ql-snow .ql-picker-item:hover {
-          background-color: #f1f5f9;
+          background-color: var(--shell-subtle);
         }
+        .ql-editor { color: var(--shell-ink); }
+        .ql-snow .ql-stroke { stroke: var(--shell-secondary); }
+        .ql-snow .ql-fill { fill: var(--shell-secondary); }
+        .ql-snow .ql-picker { color: var(--shell-secondary); }
       `}} />
       <ReactQuill
         theme="snow"

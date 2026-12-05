@@ -18,7 +18,7 @@ export const MainContent = ({ children }: MainContentProps) => {
         "flex-1 min-w-0",
         isFullBleed
           ? "overflow-hidden p-0"
-          : "overflow-y-auto p-4 sm:p-6",
+          : "overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-7",
       )}
     >
       {children}

@@ -2,26 +2,31 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
 import {
-  Book,
-  LayoutDashboard,
-  CheckSquare,
-  Users,
-  BarChart2,
-  User,
-  LogOut,
-  Package,
-  ClipboardList,
-  GraduationCap,
-  Trophy,
+  LayoutGrid,
+  UsersRound,
+  Library,
   Folder,
+  ClipboardCheck,
+  TrendingUp,
+  BadgePoundSterling,
+  ChartPie,
+  FileText,
+  Award,
+  BookOpenCheck,
+  School,
+  GraduationCap,
+  LogOut,
   Settings,
-  HelpCircle,
-  Sparkles,
+  LifeBuoy,
   Zap,
   Star,
   Shield,
   ArrowRight,
+  Menu,
+  X,
+  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRole } from "@/provider/RoleProvider";
@@ -30,255 +35,298 @@ import { useGetMyProfileQuery, useSignOutMutation } from "@/api/auth";
 import { toast } from "sonner";
 
 type Role = "admin" | "student" | "teacher";
+type NavItem = { name: string; href: string; icon: LucideIcon };
 
-const MENU_CONFIG = {
+// One icon per idea, so no two items look alike.
+const MENU_CONFIG: Record<Role, { items: NavItem[]; settingsHref: string }> = {
   student: {
-    main: [
-      { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-      { name: "Browse Tasks", href: "/tasks", icon: CheckSquare },
-      { name: "Classes", href: "/classes", icon: Users },
-      { name: "My Progress", href: "/progress", icon: BarChart2 },
-      { name: "Badges", href: "/badges", icon: Trophy },
-    ],
-    bottom: [
-      { name: "Profile", href: "/profile", icon: User },
+    settingsHref: "/profile",
+    items: [
+      { name: "Dashboard", href: "/dashboard", icon: LayoutGrid },
+      { name: "Browse tasks", href: "/tasks", icon: BookOpenCheck },
+      { name: "Classes", href: "/classes", icon: School },
+      { name: "Mock exams", href: "/practice/mock-tests", icon: ClipboardCheck },
+      { name: "My progress", href: "/progress", icon: TrendingUp },
+      { name: "Badges", href: "/badges", icon: Award },
     ],
   },
   teacher: {
-    main: [
-      { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-      { name: "Activity Library", href: "/content-library", icon: CheckSquare },
-      { name: "Classes", href: "/classes", icon: Users },
+    settingsHref: "/profile_teacher",
+    items: [
+      { name: "Dashboard", href: "/dashboard", icon: LayoutGrid },
+      { name: "Activity library", href: "/content-library", icon: Library },
+      { name: "Classes", href: "/classes", icon: School },
       { name: "Students", href: "/students", icon: GraduationCap },
-      { name: "Reports", href: "/report", icon: BarChart2 },
-    ],
-    bottom: [
-      { name: "Profile", href: "/profile_teacher", icon: User },
+      { name: "Reports", href: "/report", icon: FileText },
     ],
   },
   admin: {
-    main: [
-      { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-      { name: "User Management", href: "/users", icon: Users },
-      { name: "Content Library", href: "/content-library", icon: Folder },
-      { name: "Performance", href: "/perfomance", icon: BarChart2 },
-      { name: "Packages", href: "/packages", icon: Package },
-      { name: "Analytics", href: "/analysis", icon: BarChart2 },
-      { name: "Reports", href: "/admin_reports", icon: ClipboardList },
-      { name: "Badges", href: "/badges", icon: Trophy },
-    ],
-    bottom: [
-      { name: "Profile", href: "/admin_profile", icon: User },
+    settingsHref: "/admin_profile",
+    items: [
+      { name: "Dashboard", href: "/dashboard", icon: LayoutGrid },
+      { name: "User management", href: "/users", icon: UsersRound },
+      { name: "Content library", href: "/content-library", icon: Folder },
+      { name: "Mock tests", href: "/mock-tests", icon: ClipboardCheck },
+      { name: "Performance", href: "/perfomance", icon: TrendingUp },
+      { name: "Packages", href: "/packages", icon: BadgePoundSterling },
+      { name: "Analytics", href: "/analysis", icon: ChartPie },
+      { name: "Reports", href: "/admin_reports", icon: FileText },
+      { name: "Badges", href: "/badges", icon: Award },
     ],
   },
 };
 
-export const Sidebar = () => {
-  const { role } = useRole();
-  const { planType, isPro, isBasic, limits, usage, openUpgradeModal } = useTeacherSubscription();
-  const pathname = usePathname();
-  const config = MENU_CONFIG[role as Role] || MENU_CONFIG["student"];
-  const { mutateAsync: signOut, isPending: isSignOutPending } = useSignOutMutation();
-  const router = useRouter();
+const ROLE_LABEL: Record<Role, string> = { admin: "Admin", teacher: "Teacher", student: "Learner" };
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+// Mobile drawer state, shared by the navbar's menu button and the sidebar.
+const SidebarContext = createContext<{ open: boolean; setOpen: (open: boolean) => void }>({
+  open: false,
+  setOpen: () => {},
+});
+
+export const SidebarProvider = ({ children }: { children: React.ReactNode }) => {
+  const [open, setOpen] = useState(false);
+  return <SidebarContext.Provider value={{ open, setOpen }}>{children}</SidebarContext.Provider>;
+};
+
+export const MobileMenuButton = () => {
+  const { setOpen } = useContext(SidebarContext);
+  return (
+    <button
+      type="button"
+      aria-label="Open menu"
+      onClick={() => setOpen(true)}
+      className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-lg text-shell-secondary transition-colors hover:bg-shell-subtle hover:text-shell-ink lg:hidden"
+    >
+      <Menu strokeWidth={1.75} className="h-5 w-5" />
+    </button>
+  );
+};
+
+const NavLink = ({
+  href,
+  icon: Icon,
+  label,
+  active,
+  onNavigate,
+}: {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  active: boolean;
+  onNavigate: () => void;
+}) => (
+  <Link
+    href={href}
+    onClick={onNavigate}
+    aria-current={active ? "page" : undefined}
+    className={cn(
+      "group relative flex h-9 items-center gap-3 rounded-lg px-3 text-ui font-medium transition-colors",
+      active ? "bg-shell-accent text-primary" : "text-shell-secondary hover:bg-shell-subtle hover:text-shell-ink"
+    )}
+  >
+    {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-primary" />}
+    <Icon
+      strokeWidth={1.75}
+      className={cn(
+        "h-[18px] w-[18px] shrink-0 transition-colors",
+        active ? "text-primary" : "text-shell-muted group-hover:text-shell-ink"
+      )}
+    />
+    <span className="truncate">{label}</span>
+  </Link>
+);
+
+const TeacherPlanCard = () => {
+  const { planType, isPro, isBasic, limits, usage, openUpgradeModal } = useTeacherSubscription();
+  const Icon = isPro ? Zap : isBasic ? Star : Shield;
+  const maxClasses = limits.maxClasses || 1;
+  const classPct = Math.min(100, Math.round((usage.classesCount / maxClasses) * 100));
+
+  return (
+    <div className="mb-2 rounded-xl border border-shell-border bg-shell-subtle p-3">
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-shell-accent text-primary">
+          <Icon strokeWidth={1.75} className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-ui font-semibold leading-tight text-shell-ink">
+            {isPro ? "Pro plan" : isBasic ? "Basic plan" : "Free plan"}
+          </p>
+          <p className="text-xs text-shell-muted">
+            <span className="font-figure text-shell-secondary">{usage.classesCount}</span> of {limits.maxClasses} classes
+          </p>
+        </div>
+        <span className="sr-only">{planType}</span>
+      </div>
+      <div
+        className="my-2.5 h-1.5 w-full overflow-hidden rounded-full bg-shell-border"
+        role="progressbar"
+        aria-label="Classes used"
+        aria-valuenow={classPct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${classPct}%` }} />
+      </div>
+      {isPro ? (
+        <Link
+          href="/profile_teacher/billing_info"
+          className="flex h-8 w-full items-center justify-center rounded-lg border border-shell-border bg-shell-surface text-xs font-medium text-shell-ink transition-colors hover:bg-shell-subtle"
+        >
+          Manage subscription
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={() =>
+            openUpgradeModal("Upgrade Your Classroom", "Create more classes, enroll more students, and unlock all premium activities.")
+          }
+          className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-primary text-xs font-medium text-white transition-colors hover:bg-primary-hover"
+        >
+          Upgrade to Pro
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      )}
+    </div>
+  );
+};
+
+const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClose?: () => void }) => {
+  const { role } = useRole();
+  const pathname = usePathname();
+  const router = useRouter();
+  const { data: me } = useGetMyProfileQuery();
+  const { mutateAsync: signOut, isPending: isSignOutPending } = useSignOutMutation();
+  const safeRole: Role = role === "admin" || role === "teacher" ? role : "student";
+  const config = MENU_CONFIG[safeRole];
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const initials = `${me?.firstName?.charAt(0) ?? ""}${me?.lastName?.charAt(0) ?? ""}`.toUpperCase() || "U";
 
   const handleLogout = async () => {
     try {
       await signOut();
-      toast.success("Logged out successfully");
+      toast.success("Logged out");
       router.push("/login");
       router.refresh();
     } catch {
-      toast.error("Failed to logout");
+      toast.error("Couldn't log out. Try again.");
     }
   };
 
   return (
-    <aside className="w-[230px] h-screen sticky left-0 top-0 flex flex-col bg-white border-r border-slate-100/90 z-30 select-none">
-      {/* Brand Logo & Collapse */}
-      <div className="flex items-center justify-between px-5 pt-[18px] pb-8">
-        <div className="flex items-center">
-          <img src="/logo.png" alt="ESOL Master" className="h-8 w-auto object-contain" />
-        </div>
+    <div className="flex h-full flex-col">
+      <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-shell-border px-5">
+        <Link href="/dashboard" onClick={onNavigate} className="flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="ESOL Master" className="h-7 w-auto object-contain dark:hidden" />
+          {/* Dark mode: same logo with the navy text turned white (public/logo-dark.png), so the blue stays. */}
+          <img src="/logo-dark.png" alt="ESOL Master" className="hidden h-7 w-auto object-contain dark:block" />
+        </Link>
+        {onClose ? (
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-shell-muted hover:bg-shell-subtle hover:text-shell-ink"
+          >
+            <X strokeWidth={1.75} className="h-[18px] w-[18px]" />
+          </button>
+        ) : (
+          <span className="rounded-md border border-shell-border px-1.5 py-0.5 text-overline font-medium text-shell-secondary">
+            {ROLE_LABEL[safeRole]}
+          </span>
+        )}
       </div>
 
-      {/* Main Navigation */}
-      <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-        {config.main.map((item) => {
-          const active = isActive(item.href);
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.name}
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4">
+        <div className="space-y-0.5">
+          {config.items.map((item) => (
+            <NavLink
+              key={item.href}
               href={item.href}
-              className={cn(
-                "group relative flex items-center gap-3 rounded-[12px] px-3.5 py-2.5 text-[13.5px] font-semibold transition-all duration-150",
-                active
-                  ? "bg-primary/10 text-primary"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-800"
-              )}
-            >
-              {/* Active left indicator bar */}
-              {active && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-primary" />
-              )}
-              <Icon
-                className={cn(
-                  "h-[18px] w-[18px] shrink-0 transition-colors",
-                  active ? "text-primary" : "text-slate-600 group-hover:text-slate-800"
-                )}
-              />
-              <span className="truncate">{item.name}</span>
-            </Link>
-          );
-        })}
+              icon={item.icon}
+              label={item.name}
+              active={isActive(item.href)}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
       </nav>
 
-      {/* Bottom Section */}
-      <div className="p-4 border-t border-slate-100/80 bg-slate-50/30">
-        {/* Subscription Plan Card (Teachers) */}
-        {role === "teacher" && (() => {
-          const planIcon = isPro ? Zap : isBasic ? Star : Shield;
-          const planIconStyle = isPro
-            ? "bg-[#007EEF]/10 border-[#007EEF]/20 text-[#007EEF]"
-            : isBasic
-            ? "bg-blue-50 border-blue-200/60 text-blue-600"
-            : "bg-slate-100 border-slate-200/60 text-slate-600";
-          const planBadgeStyle = isPro
-            ? "bg-[#007EEF]/10 text-[#007EEF] border border-[#007EEF]/20"
-            : isBasic
-            ? "bg-blue-50 text-blue-700 border border-blue-200/60"
-            : "bg-slate-100 text-slate-600 border border-slate-200/60";
-          const Icon = planIcon;
-          const maxClasses = limits.maxClasses || 1;
-          const classPct = Math.min(100, Math.round((usage.classesCount / maxClasses) * 100));
+      <div className="shrink-0 border-t border-shell-border p-3">
+        {safeRole === "teacher" && <TeacherPlanCard />}
+        <div className="space-y-0.5">
+          <NavLink
+            href={config.settingsHref}
+            icon={Settings}
+            label="Settings"
+            active={isActive(config.settingsHref)}
+            onNavigate={onNavigate}
+          />
+          {safeRole === "student" && (
+            <NavLink href="/help" icon={LifeBuoy} label="Help & support" active={isActive("/help")} onNavigate={onNavigate} />
+          )}
+        </div>
 
-          return (
-            <div className="mb-3 mx-1 rounded-xl bg-white border border-slate-200/80 p-3.5 shadow-none transition-all hover:border-slate-300 text-slate-800">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className={cn("flex h-8 w-8 items-center justify-center rounded-lg border shrink-0", planIconStyle)}>
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold leading-tight text-slate-900 tracking-tight">
-                      {isPro ? "Pro Plan" : isBasic ? "Basic Plan" : "Free Plan"}
-                    </p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      <span className="font-medium text-slate-700">{usage.classesCount}</span> / {limits.maxClasses} classes used
-                    </p>
-                  </div>
-                </div>
-                <span className={cn("text-[10px] font-semibold px-2 py-0.5 rounded-md uppercase tracking-wide border", planBadgeStyle)}>
-                  {planType}
-                </span>
-              </div>
-
-              {/* Progress bar */}
-              <div className="w-full bg-slate-100 rounded-full h-1.5 my-2.5 overflow-hidden">
-                <div
-                  className="bg-[#007EEF] h-full rounded-full transition-all duration-300"
-                  style={{ width: `${classPct}%` }}
-                />
-              </div>
-
-              {isPro ? (
-                <Link
-                  href="/profile_teacher/billing_info"
-                  className="flex items-center justify-center gap-1.5 w-full rounded-lg border border-slate-200/80 bg-slate-50/70 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 cursor-pointer shadow-none"
-                >
-                  Manage Subscription
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => openUpgradeModal("Upgrade Your Classroom", "Create more classes, enroll more students, and unlock all premium activities.")}
-                  className="flex items-center justify-center gap-1.5 w-full rounded-lg bg-[#007EEF] py-1.5 text-xs font-medium text-white transition hover:bg-[#0066cc] cursor-pointer shadow-none"
-                  style={{ boxShadow: "none" }}
-                >
-                  Upgrade to Pro
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          );
-        })()}
-
-        {/* Settings & Help */}
-        {(() => {
-          const settingsHref = config.bottom[0]?.href || "/profile";
-          const isSettingsActive =
-            isActive(settingsHref) ||
-            pathname === "/admin_profile" ||
-            pathname.startsWith("/admin_profile/") ||
-            pathname === "/profile_teacher" ||
-            pathname.startsWith("/profile_teacher/") ||
-            pathname === "/profile" ||
-            pathname.startsWith("/profile/");
-          const isHelpActive = isActive("/help");
-
-          return (
-            <>
-              <Link
-                href={settingsHref}
-                className={cn(
-                  "group relative flex items-center gap-3 rounded-[12px] px-3.5 py-2.5 text-[13.5px] font-semibold transition-all duration-150",
-                  isSettingsActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-800"
-                )}
-              >
-                {isSettingsActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-primary" />
-                )}
-                <Settings
-                  className={cn(
-                    "h-[18px] w-[18px] shrink-0 transition-colors",
-                    isSettingsActive ? "text-primary" : "text-slate-600 group-hover:text-slate-800"
-                  )}
-                />
-                <span className="truncate">Settings</span>
-              </Link>
-
-              {role !== "teacher" && (
-                <Link
-                  href="/help"
-                  className={cn(
-                    "group relative flex items-center gap-3 rounded-[12px] px-3.5 py-2.5 text-[13.5px] font-semibold transition-all duration-150",
-                    isHelpActive
-                      ? "bg-primary/10 text-primary"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-800"
-                  )}
-                >
-                  {isHelpActive && (
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-primary" />
-                  )}
-                  <HelpCircle
-                    className={cn(
-                      "h-[18px] w-[18px] shrink-0 transition-colors",
-                      isHelpActive ? "text-primary" : "text-slate-600 group-hover:text-slate-800"
-                    )}
-                  />
-                  <span className="truncate">Help &amp; Support</span>
-                </Link>
-              )}
-            </>
-          );
-        })()}
-
-        {/* Logout */}
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={isSignOutPending}
-          className="flex w-full items-center gap-3 rounded-[12px] px-3.5 py-2 text-[13.5px] font-semibold text-red-500 hover:bg-red-50 transition-all disabled:opacity-50 cursor-pointer"
-        >
-          <LogOut className="h-[18px] w-[18px]" />
-          {isSignOutPending ? "Logging out..." : "Logout"}
-        </button>
+        <div className="mt-3 flex items-center gap-3 rounded-xl border border-shell-border p-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white">
+            {initials}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-ui font-semibold leading-tight text-shell-ink">
+              {me ? `${me.firstName ?? ""} ${me.lastName ?? ""}`.trim() || "Your account" : "Your account"}
+            </p>
+            <p className="truncate text-xs text-shell-muted">{me?.email ?? ROLE_LABEL[safeRole]}</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={isSignOutPending}
+            aria-label="Log out"
+            title="Log out"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-shell-muted transition-colors hover:bg-rose-500/10 hover:text-rose-600 disabled:opacity-50"
+          >
+            <LogOut strokeWidth={1.75} className="h-4 w-4" />
+          </button>
+        </div>
       </div>
-    </aside>
+    </div>
+  );
+};
+
+export const Sidebar = () => {
+  const { open, setOpen } = useContext(SidebarContext);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, setOpen]);
+
+  return (
+    <>
+      <aside className="sticky left-0 top-0 z-30 hidden h-screen w-[248px] shrink-0 select-none border-r border-shell-border bg-shell-surface lg:block">
+        <SidebarContent onNavigate={() => {}} />
+      </aside>
+
+      {open && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button
+            type="button"
+            aria-label="Close menu"
+            tabIndex={-1}
+            onClick={close}
+            className="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px] motion-safe:animate-in motion-safe:fade-in"
+          />
+          <div className="absolute inset-y-0 left-0 w-[280px] max-w-[85vw] border-r border-shell-border bg-shell-surface shadow-xl motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-200">
+            <SidebarContent onNavigate={close} onClose={close} />
+          </div>
+        </div>
+      )}
+    </>
   );
 };
