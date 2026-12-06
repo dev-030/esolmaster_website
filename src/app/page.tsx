@@ -300,7 +300,7 @@ export default function Home() {
                 <p className="text-sm font-medium text-ink/75">Examiner</p>
                 <p className="mt-1 font-medium">Tell me about your family.</p>
                 <div className="mt-4 flex items-center gap-3">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 animate-[pulse_1.2s_ease-in-out_3] rounded-full bg-margin-red motion-reduce:animate-none" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 animate-[pulse_1.2s_ease-in-out_infinite] rounded-full bg-margin-red motion-reduce:animate-none" />
                   <span className="text-sm font-medium text-ink/80">Recording 0:24</span>
                 </div>
                 <div aria-hidden="true" className="lp-wave mt-3 flex h-12 items-center gap-[3px] overflow-hidden">

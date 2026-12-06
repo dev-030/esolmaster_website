@@ -353,7 +353,6 @@ select:not([multiple]):not([size]) {
 /* Home page motion: the teacher's pen. Elements inside a .lp-reveal start when it scrolls into view. */
 @keyframes lp-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
 @keyframes lp-draw { to { stroke-dashoffset: 0; } }
-@keyframes lp-play { from { width: 6%; } to { width: 94%; } }
 @keyframes lp-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
 @keyframes lp-marquee { to { transform: translateX(-50%); } }
 .lp-reveal .lp-write { clip-path: inset(-20% 100% -20% 0); }
@@ -362,9 +361,10 @@ select:not([multiple]):not([size]) {
 .lp-reveal.is-in .lp-draw { animation: lp-draw 0.7s ease-out var(--d, 0ms) forwards; }
 .lp-reveal .lp-grow { transform: scaleY(0); transform-origin: bottom; }
 .lp-reveal.is-in .lp-grow { transform: scaleY(1); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms); }
-/* Loops stop within 5 s (WCAG 2.2.2); the marquee has a pause button instead */
-.lp-play { animation: lp-play 4.5s ease-out forwards; }
-.lp-wave > span { animation: lp-wave 1.1s ease-in-out 4; transform-origin: center; }
+/* Sample-screen loops run on (owner, 2026-12-07); reduced motion stops them below */
+@keyframes lp-play { 0% { width: 6%; } 85%, 100% { width: 94%; } }
+.lp-play { animation: lp-play 5s ease-out infinite; }
+.lp-wave > span { animation: lp-wave 1.1s ease-in-out infinite; transform-origin: center; }
 .lp-marquee { animation: lp-marquee 45s linear infinite; }
 .lp-marquee:hover, [data-paused] .lp-marquee { animation-play-state: paused; }
 html:has(.lp-page) { scroll-behavior: smooth; scroll-padding-top: 5rem; interpolate-size: allow-keywords; }
