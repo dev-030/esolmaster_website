@@ -1,6 +1,6 @@
 import { ActivityType, RecentActivity } from "@/types/admin";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Activity } from "lucide-react";
+import { Activity } from "@/webcomponents/ui/icons";
 
 const DOT: Record<string, string> = {
   TASK_COMPLETED: "bg-mark-green",
@@ -24,8 +24,8 @@ export const RecentActivityPanel = ({
   return (
     <section aria-labelledby="activity-heading" className="flex h-full flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
       <div className="flex items-center gap-2.5 border-b border-shell-border px-5 py-4">
-        <Activity strokeWidth={1.75} className="h-[18px] w-[18px] text-shell-muted" />
-        <h2 id="activity-heading" className="text-[0.9375rem] font-semibold text-shell-ink">Recent learner activity</h2>
+        <Activity strokeWidth={1.5} className="h-[18px] w-[18px] text-shell-muted" />
+        <h2 id="activity-heading" className="text-[0.9375rem] font-medium text-shell-ink">Recent learner activity</h2>
       </div>
 
       <div className="min-h-[220px] flex-1 px-5 py-4">
@@ -42,7 +42,7 @@ export const RecentActivityPanel = ({
         ) : activities.length === 0 ? (
           <div className="flex flex-col items-center py-10 text-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-shell-subtle text-shell-muted">
-              <Activity strokeWidth={1.75} className="h-5 w-5" />
+              <Activity strokeWidth={1.5} className="h-5 w-5" />
             </span>
             <p className="mt-3 text-sm font-semibold text-shell-ink">No learner activity yet</p>
             <p className="mt-1 max-w-xs text-ui text-shell-muted">Finished activities, new levels and badges will show here.</p>

@@ -1,56 +1,29 @@
 'use client';
-import { useEffect, useRef, useState } from "react"
 
-export type TabKey = "All" | "Students" | "Teachers"
+export type TabKey = "All" | "Students" | "Teachers";
 
-const TABS: TabKey[] = ["All", "Students", "Teachers"]
-export const UserTabs = ({
-  active,
-  onChange,
-}: {
-  active: TabKey
-  onChange: (t: TabKey) => void
-}) => {
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
-  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 })
-  const [prevIndex, setPrevIndex] = useState(0)
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "All", label: "All" },
+  { key: "Students", label: "Learners" },
+  { key: "Teachers", label: "Teachers" },
+];
 
-  useEffect(() => {
-    const el = tabRefs.current[active]
-    if (el) {
-      setIndicatorStyle({ left: el.offsetLeft, width: el.offsetWidth })
-    }
-  }, [active])
-
-  const handleClick = (tab: TabKey) => {
-    setPrevIndex(TABS.indexOf(active))
-    onChange(tab)
-  }
-
-  return (
-    <div className="relative flex gap-1 -mb-[1px]">
-      {TABS.map((tab) => (
-        <button
-          key={tab}
-          ref={(el) => { tabRefs.current[tab] = el }}
-          onClick={() => handleClick(tab)}
-          className={`px-3.5 py-2.5 text-xs sm:text-[13px] font-medium transition-colors relative z-10 whitespace-nowrap cursor-pointer ${
-            active === tab ? "text-primary font-semibold" : "text-slate-500 hover:text-slate-900"
-          }`}
-        >
-          {tab}
-        </button>
-      ))}
-
-      {/* Animated bottom border indicator */}
-      <span
-        className="absolute bottom-0 h-0.5 bg-primary rounded-full transition-all duration-300 ease-in-out"
-        style={{
-          left: indicatorStyle.left,
-          width: indicatorStyle.width,
-        }}
-      />
-    </div>
-  )
-}
-
+// Segmented control, like Supabase's filters.
+export const UserTabs = ({ active, onChange }: { active: TabKey; onChange: (t: TabKey) => void }) => (
+  <div role="tablist" aria-label="Filter users" className="inline-flex rounded-lg border border-shell-border bg-shell-subtle p-0.5">
+    {TABS.map(({ key, label }) => (
+      <button
+        key={key}
+        type="button"
+        role="tab"
+        aria-selected={active === key}
+        onClick={() => onChange(key)}
+        className={`h-8 rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+          active === key ? "bg-shell-surface text-shell-ink shadow-sm" : "text-shell-secondary hover:text-shell-ink"
+        }`}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+);

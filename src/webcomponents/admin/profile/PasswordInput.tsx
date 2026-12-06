@@ -21,7 +21,7 @@ export const PasswordInput = ({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-sm font-medium text-gray-700">
+      <Label htmlFor={id} className="text-sm font-medium text-shell-secondary">
         {label}
       </Label>
       <div className="relative">
@@ -36,7 +36,7 @@ export const PasswordInput = ({
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-shell-muted hover:text-shell-secondary transition-colors"
         >
           {show ? <EyeOff size={15} /> : <Eye size={15} />}
         </button>

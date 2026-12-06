@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, ClipboardCheck, Plus } from "lucide-react";
+import { ChevronRight, ClipboardCheck, Plus } from "@/webcomponents/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetMockTests } from "@/api/mock-test/query";
 import type { MockLevel, MockStatus } from "@/api/mock-test/api";
@@ -34,8 +34,8 @@ export const MockTestsPanel = () => {
   return (
     <section aria-labelledby="mocks-heading" className="flex h-full flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
       <div className="flex items-center gap-2.5 border-b border-shell-border px-5 py-4">
-        <ClipboardCheck strokeWidth={1.75} className="h-[18px] w-[18px] text-shell-muted" />
-        <h2 id="mocks-heading" className="text-[0.9375rem] font-semibold text-shell-ink">Mock tests</h2>
+        <ClipboardCheck strokeWidth={1.5} className="h-[18px] w-[18px] text-shell-muted" />
+        <h2 id="mocks-heading" className="text-[0.9375rem] font-medium text-shell-ink">Mock tests</h2>
         {!isLoading && (
           <span className="ml-auto text-xs text-shell-muted">
             {published} published, {drafts} {drafts === 1 ? "draft" : "drafts"}
@@ -81,7 +81,7 @@ export const MockTestsPanel = () => {
                         <span>{mock.durationMinutes} min</span>
                       </span>
                     </span>
-                    <ChevronRight strokeWidth={1.75} className="h-4 w-4 shrink-0 text-shell-muted transition-transform group-hover:translate-x-0.5" />
+                    <ChevronRight strokeWidth={1.5} className="h-4 w-4 shrink-0 text-shell-muted transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               );

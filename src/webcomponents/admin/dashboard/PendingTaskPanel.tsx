@@ -6,7 +6,7 @@ import { Pagination } from "@/webcomponents/reusable";
 import { useApproveTaskMutation, useGetTasks, useRejectTaskMutation } from "@/api/task";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CircleCheck, Inbox } from "lucide-react";
+import { CircleCheck, Inbox } from "@/webcomponents/ui/icons";
 
 const PAGE_SIZE = 4;
 
@@ -42,8 +42,8 @@ export const PendingTaskPanel = () => {
   return (
     <section aria-labelledby="pending-heading" className="flex h-full flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
       <div className="flex items-center gap-2.5 border-b border-shell-border px-5 py-4">
-        <Inbox strokeWidth={1.75} className="h-[18px] w-[18px] text-shell-muted" />
-        <h2 id="pending-heading" className="text-[0.9375rem] font-semibold text-shell-ink">Waiting for approval</h2>
+        <Inbox strokeWidth={1.5} className="h-[18px] w-[18px] text-shell-muted" />
+        <h2 id="pending-heading" className="text-[0.9375rem] font-medium text-shell-ink">Waiting for approval</h2>
         {!isLoading && (
           <span className={`rounded-full px-2 py-0.5 text-overline font-semibold tabular-nums ${total > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-shell-subtle text-shell-secondary"}`}>{total}</span>
         )}
@@ -64,7 +64,7 @@ export const PendingTaskPanel = () => {
         ) : tasksData?.data?.length === 0 ? (
           <div className="my-auto flex flex-col items-center py-12 text-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-              <CircleCheck strokeWidth={1.75} className="h-5 w-5" />
+              <CircleCheck strokeWidth={1.5} className="h-5 w-5" />
             </span>
             <p className="mt-3 text-sm font-semibold text-shell-ink">No activities to approve</p>
             <p className="mt-1 max-w-xs text-ui text-shell-muted">When a teacher submits an activity, you can approve or reject it here.</p>

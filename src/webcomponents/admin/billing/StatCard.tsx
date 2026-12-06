@@ -1,67 +1,48 @@
-import { ArrowDownRight, ArrowUpRight, LucideIcon } from "lucide-react";
+import { Minus, TrendingDown, TrendingUp, type AppIcon } from "@/webcomponents/ui/icons";
+import { Skeleton } from "@/components/ui/skeleton";
+import { adminCard, adminStatValue } from "../ui";
 
 interface StatCardProps {
   label: string;
   value: string | number;
-  sub: string;
-  trend?: string;
-  trendUp?: boolean;
-  icon?: LucideIcon;
-  iconBg?: string;
-  iconColor?: string;
+  change?: number; // percentage on last month
+  icon?: AppIcon;
   isLoading?: boolean;
 }
 
-export const StatCard = ({
-  label,
-  value,
-  sub,
-  trend,
-  trendUp,
-  icon: Icon,
-  iconBg = "bg-slate-50 text-slate-600 border border-slate-200/60",
-  iconColor = "text-slate-600",
-  isLoading = false,
-}: StatCardProps) => {
-  if (isLoading) {
-    return (
-      <div className="rounded-xl border border-slate-200/70 bg-white p-4 sm:p-5 shadow-none">
-        <div className="flex items-center justify-between">
-          <div className="h-3.5 w-24 bg-slate-100 rounded animate-pulse" />
-          <div className="w-8 h-8 rounded-lg bg-slate-100 animate-pulse" />
-        </div>
-        <div className="h-7 w-20 bg-slate-100 rounded animate-pulse mt-2.5" />
-        <div className="h-3 w-28 bg-slate-100 rounded animate-pulse mt-2.5" />
-      </div>
-    );
-  }
-
+// Same card as the admin dashboard stats.
+export const StatCard = ({ label, value, change, icon: Icon, isLoading = false }: StatCardProps) => {
+  const Trend = change === undefined || change === 0 ? Minus : change > 0 ? TrendingUp : TrendingDown;
+  const tone = !change ? "text-shell-muted" : change > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
   return (
-    <div className="rounded-xl border border-slate-200/70 bg-white p-4 sm:p-5 shadow-none hover:border-slate-300 transition-colors">
-      <div className="flex items-center justify-between">
-        <p className="text-xs font-medium text-slate-500">{label}</p>
-        {Icon && (
-          <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}>
-            <Icon className={`h-4 w-4 ${iconColor}`} />
-          </div>
-        )}
+    <div className={`${adminCard} p-5`}>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-shell-secondary">{label}</p>
+        {Icon && <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-shell-muted" />}
       </div>
-      <p className="text-2xl font-semibold text-slate-900 tracking-tight mt-2">{value}</p>
-      <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-        {trend && (
-          <span
-            className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11px] font-medium ${
-              trendUp
-                ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                : "bg-rose-50 text-rose-700 border border-rose-200/60"
-            }`}
-          >
-            {trendUp ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-            {trend}
-          </span>
-        )}
-        <span className="text-xs text-slate-400">{sub}</span>
-      </div>
+      {isLoading ? (
+        <>
+          <Skeleton className="mt-4 h-8 w-20 bg-shell-ink/10" />
+          <Skeleton className="mt-3 h-3 w-28 bg-shell-ink/10" />
+        </>
+      ) : (
+        <>
+          <p className={`mt-3 ${adminStatValue}`}>{value}</p>
+          {change !== undefined && (
+            <p className={`mt-3 flex items-center gap-1.5 text-xs font-medium ${tone}`}>
+              <Trend strokeWidth={2} aria-hidden="true" className="h-3.5 w-3.5" />
+              {change === 0 ? (
+                <span className="font-normal">Same as last month</span>
+              ) : (
+                <>
+                  <span className="tabular-nums">{change > 0 ? "+" : ""}{change}%</span>{" "}
+                  <span className="font-normal text-shell-muted">on last month</span>
+                </>
+              )}
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 };

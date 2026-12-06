@@ -79,17 +79,17 @@ export const PremiumTasksDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="sm:max-w-lg w-full p-6 sm:p-7 rounded-[24px] border border-slate-200/80 bg-white shadow-xl max-h-[92vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-lg w-full p-6 sm:p-7 rounded-[24px] border border-shell-border bg-shell-surface max-h-[92vh] overflow-y-auto">
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 shrink-0">
               <Crown className="w-5 h-5 text-amber-500" />
             </div>
             <div>
-              <DialogTitle className="text-lg font-bold text-slate-900 tracking-tight">
+              <DialogTitle className="text-lg font-medium text-shell-ink tracking-tight">
                 Premium Activities · {pkg?.name}
               </DialogTitle>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-shell-muted mt-0.5">
                 Attach interactive premium tasks that are gated to this package.
               </p>
             </div>
@@ -99,17 +99,17 @@ export const PremiumTasksDialog = ({
         <div className="space-y-5 py-2 max-h-[60vh] overflow-y-auto pr-1">
           {/* Attached tasks */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+            <p className="text-xs font-medium text-shell-secondary ">
               Included in this package
             </p>
             {loadingAttached && (
-              <div className="flex items-center gap-2 text-xs text-slate-400 py-2">
+              <div className="flex items-center gap-2 text-xs text-shell-muted py-2">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Loading attached activities...
               </div>
             )}
             {!loadingAttached && (attached ?? []).length === 0 && (
-              <p className="text-xs text-slate-400 italic py-1">
+              <p className="text-xs text-shell-muted italic py-1">
                 No premium activities attached yet.
               </p>
             )}
@@ -117,18 +117,18 @@ export const PremiumTasksDialog = ({
               {(attached ?? []).map((link: PlanPremiumTaskLink) => (
                 <div
                   key={link.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50/60 px-3.5 py-2 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-shell-border bg-shell-subtle px-3.5 py-2 text-xs"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-600 border border-slate-200/60 uppercase">
+                    <span className="rounded-md bg-shell-surface px-1.5 py-0.5 text-xs font-medium text-shell-secondary border border-shell-border ">
                       {link.task.type}
                     </span>
-                    <span className="font-semibold text-slate-800">{link.task.title}</span>
+                    <span className="font-medium text-shell-ink">{link.task.title}</span>
                   </div>
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="h-7 w-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    className="h-7 w-7 rounded-lg text-shell-muted hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
                     disabled={detaching}
                     onClick={() => handleDetach(link.taskId)}
                   >
@@ -141,17 +141,17 @@ export const PremiumTasksDialog = ({
 
           {/* Available premium tasks */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+            <p className="text-xs font-medium text-shell-secondary ">
               Available premium activities
             </p>
             {loadingPremium && (
-              <div className="flex items-center gap-2 text-xs text-slate-400 py-2">
+              <div className="flex items-center gap-2 text-xs text-shell-muted py-2">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Loading available activities...
               </div>
             )}
             {!loadingPremium && availableTasks.length === 0 && (
-              <p className="text-xs text-slate-400 italic py-1">
+              <p className="text-xs text-shell-muted italic py-1">
                 No unattached premium activities found. Mark an activity as premium in Content Library.
               </p>
             )}
@@ -162,7 +162,7 @@ export const PremiumTasksDialog = ({
                   className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2 text-xs cursor-pointer transition-colors ${
                     selected.includes(t.id)
                       ? "border-primary/50 bg-primary/5"
-                      : "border-slate-200/70 bg-white hover:bg-slate-50/70"
+                      : "border-shell-border bg-shell-surface hover:bg-shell-subtle"
                   }`}
                 >
                   <Checkbox
@@ -170,23 +170,23 @@ export const PremiumTasksDialog = ({
                     onCheckedChange={() => toggleSelected(t.id)}
                     className="rounded-md"
                   />
-                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 border border-slate-200/60 uppercase">
+                  <span className="rounded-md bg-shell-subtle px-1.5 py-0.5 text-xs font-medium text-shell-secondary border border-shell-border ">
                     {t.type}
                   </span>
-                  <span className="font-medium text-slate-800">{t.title}</span>
+                  <span className="font-medium text-shell-ink">{t.title}</span>
                 </label>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-shell-border">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
-            className="h-9 px-4 rounded-xl border-slate-200 text-xs font-semibold text-slate-600 shadow-none hover:bg-slate-50 cursor-pointer"
+            className="h-9 px-4 rounded-xl border-shell-border text-xs font-medium text-shell-secondary shadow-none hover:bg-shell-subtle cursor-pointer"
           >
             Close
           </Button>
@@ -194,7 +194,7 @@ export const PremiumTasksDialog = ({
             onClick={handleAttach}
             disabled={!selected.length || attaching}
             size="sm"
-            className="h-9 px-5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-hover text-white shadow-none gap-1.5 cursor-pointer"
+            className="h-9 px-5 rounded-xl text-xs font-medium bg-primary hover:bg-primary-hover text-white shadow-none gap-1.5 cursor-pointer"
             style={{ boxShadow: "none" }}
           >
             {attaching && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

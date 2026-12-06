@@ -25,7 +25,7 @@ export const MainContent = ({ children }: MainContentProps) => {
     <main
       className={cn(
         "flex-1 min-w-0",
-        isAdmin && !isFullBleed && "font-display",
+        isAdmin && !isFullBleed && "font-display admin-type",
         isFullBleed
           ? "overflow-hidden p-0"
           : "overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-7",

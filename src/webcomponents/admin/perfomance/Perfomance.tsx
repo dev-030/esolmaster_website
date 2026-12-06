@@ -1,79 +1,48 @@
 "use client";
+import { toast } from "sonner";
+import { Download, Loader2 } from "lucide-react";
 import { SectionHeading } from "@/webcomponents/reusable";
-import { Calendar, Download } from "lucide-react";
+import { CalendarCheck } from "@/webcomponents/ui/icons";
 import { TeacherActivityCard } from "./TeacherActivity";
 import { LearnerProgressCard } from "./LearnerProgressCard";
 import { TopTeachersTable } from "./TopTeacherTable";
-import {
-  useExportAdminPerformanceMutation,
-  useGetAdminPerformanceQuery,
-} from "@/api/admin";
+import { useExportAdminPerformanceMutation, useGetAdminPerformanceQuery } from "@/api/admin";
+import { adminBtnSecondary, adminChip, downloadBlob } from "../ui";
 
 export const Performance = () => {
-  const { data: performanceData, isLoading } = useGetAdminPerformanceQuery();
-  const { mutate: exportPerformance, isPending } =
-    useExportAdminPerformanceMutation();
+  const { data } = useGetAdminPerformanceQuery();
+  const { mutate: exportPerformance, isPending } = useExportAdminPerformanceMutation();
 
-  const handleExport = () => {
+  const handleExport = () =>
     exportPerformance(undefined, {
-      onSuccess: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "performance-data.csv";
-
-        document.body.appendChild(link);
-        link.click();
-
-        link.remove();
-        window.URL.revokeObjectURL(url);
-      },
+      onSuccess: (blob) => downloadBlob(blob, "performance-data.csv"),
+      onError: () => toast.error("Couldn't export the data. Try again."),
     });
-  };
+
   return (
     <div className="flex flex-col gap-6">
-      {/* Header row */}
-      <div className="flex items-start justify-between gap-4">
-        <SectionHeading
-          heading="Performance Monitor"
-          subheading="Track teacher effectiveness and learner progress metrics"
-        />
-
-        <div className="flex items-center gap-2 shrink-0 mt-1">
-          {/* Last 30 days chip */}
-          <span
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white px-3 py-1.5 rounded-lg"
-            style={{ backgroundColor: "#047481" }}
-          >
-            <Calendar size={13} />
-            Last 30 days
-          </span>
-
-          {/* Export button */}
-          <button
-            onClick={handleExport}
-            disabled={isPending}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors px-3 py-1.5 rounded-lg shadow-sm"
-          >
-            <Download size={13} />
-            {isPending ? "Exporting..." : "Export Data"}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading heading="Performance" subheading="What teachers set and how their learners score" />
+        <div className="flex items-center gap-2">
+          {data?.range?.label && (
+            <span className={adminChip}>
+              <CalendarCheck aria-hidden="true" className="h-3.5 w-3.5" />
+              {data.range.label}
+            </span>
+          )}
+          <button type="button" onClick={handleExport} disabled={isPending} className={adminBtnSecondary}>
+            {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download strokeWidth={1.75} className="h-4 w-4 text-shell-muted" />}
+            Export CSV
           </button>
         </div>
       </div>
 
-      {/* Charts: 50 / 50 */}
-      <div className="grid grid-cols-2 gap-4">
-        <TeacherActivityCard
-          weeklyActivityData={performanceData?.weeklyActivityData}
-        />
-        <LearnerProgressCard
-          learnerProgressData={performanceData?.learnerProgressData}
-        />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <TeacherActivityCard weeklyActivityData={data?.weeklyActivityData ?? []} />
+        <LearnerProgressCard learnerProgressData={data?.learnerProgressData ?? []} />
       </div>
 
-      {/* Top Performing Teachers table */}
-      <TopTeachersTable topTeachers={performanceData?.topTeachers || []} />
+      <TopTeachersTable topTeachers={data?.topTeachers ?? []} />
     </div>
   );
 };

@@ -15,11 +15,11 @@ export const Logo = ({
       width={393}
       height={317}
       priority
-      className={compact ? "h-6 w-auto" : "h-7 w-auto"}
+      className={compact ? "h-[22px] w-auto" : "h-7 w-auto"}
     />
     <span
-      className={`font-display ${
-        compact ? "text-[1.25rem]" : "text-[1.375rem]"
+      className={`whitespace-nowrap font-display ${
+        compact ? "text-[1.125rem]" : "text-[1.375rem]"
       } font-medium leading-none tracking-[-0.03em] text-ink dark:text-shell-ink`}
     >
       ESOL <span className="text-primary">Master</span>

@@ -61,7 +61,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
             </AvatarFallback>
           </Avatar>
           <div>
-            <h1 className="text-2xl font-bold">{profileCard.name}</h1>
+            <h1 className="text-2xl font-medium">{profileCard.name}</h1>
             <div className="flex items-center gap-2 text-muted-foreground">
               <Badge variant="secondary" className="gap-1">
                 <User className="h-3 w-3" />
@@ -83,7 +83,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
         <div className="flex gap-2">
           <Button variant="outline" size="sm">
             <FileText className="mr-2 h-4 w-4" />
-            View Report
+            View report
           </Button>
         </div>
       </div>
@@ -94,7 +94,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
           <Card key={idx}>
             <CardContent className="p-4">
               <div className="text-sm font-medium text-muted-foreground">{stat.label}</div>
-              <div className="text-2xl font-bold">{stat.value}</div>
+              <div className="text-2xl font-medium">{stat.value}</div>
             </CardContent>
           </Card>
         ))}
@@ -107,7 +107,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
             <CardTitle className="text-sm font-medium">Total XP</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{roleInfo.totalXp}</div>
+            <div className="text-2xl font-medium">{roleInfo.totalXp}</div>
             <Progress value={(roleInfo.totalXp % 1000) / 10} className="mt-2" />
             <p className="text-xs text-muted-foreground mt-1">
               Level {roleInfo.level} · {(roleInfo.totalXp % 1000)}/1000 XP to next level
@@ -116,20 +116,20 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Current Streak</CardTitle>
+            <CardTitle className="text-sm font-medium">Current streak</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-1">
                 <Flame className="h-5 w-5 text-orange-500" />
-                <span className="text-2xl font-bold">{roleInfo.currentStreak} days</span>
+                <span className="text-2xl font-medium">{roleInfo.currentStreak} days</span>
               </div>
               <p className="text-xs text-muted-foreground mt-1">
                 Longest streak: {roleInfo.longestStreak} days
               </p>
             </div>
             <div className="text-right text-sm text-muted-foreground">
-              Last active: {formatDate(roleInfo.lastActiveDate)}
+              Last active: {roleInfo.lastActiveDate ? formatDate(roleInfo.lastActiveDate) : "never"}
             </div>
           </CardContent>
         </Card>
@@ -139,16 +139,16 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
         <TabsList>
           <TabsTrigger value="performance">Performance</TabsTrigger>
           <TabsTrigger value="skills">Skills</TabsTrigger>
-          <TabsTrigger value="attempts">Recent Attempts</TabsTrigger>
-          <TabsTrigger value="badges">Badges & Classes</TabsTrigger>
+          <TabsTrigger value="attempts">Recent attempts</TabsTrigger>
+          <TabsTrigger value="badges">Badges and classes</TabsTrigger>
         </TabsList>
 
         {/* Performance Tab */}
         <TabsContent value="performance" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Monthly Performance Overview</CardTitle>
-              <CardDescription>Your progress across different skills each month</CardDescription>
+              <CardTitle>Scores by month</CardTitle>
+              <CardDescription>Average score in each skill, month by month</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[400px]">
@@ -291,7 +291,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
                     </div>
                     <div className="text-right">
                       <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold">{attempt.percentage}%</span>
+                        <span className="text-lg font-medium">{attempt.percentage}%</span>
                         {attempt.isPassed ? (
                           <CheckCircle className="h-4 w-4 text-green-500" />
                         ) : (
@@ -311,7 +311,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
         <TabsContent value="attempts" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Recent Attempts</CardTitle>
+              <CardTitle>Recent attempts</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -348,7 +348,7 @@ export const StudentDashboard: React.FC<{ data: StudentData }> = ({ data }) => {
           </Card>
         </TabsContent>
 
-        {/* Badges & Classes Tab */}
+        {/* Badges and classes Tab */}
         <TabsContent value="badges" className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <Card>

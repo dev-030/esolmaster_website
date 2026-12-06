@@ -26,17 +26,17 @@ import {
   ArrowRight,
   Menu,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/webcomponents/ui/icons";
 import { cn } from "@/lib/utils";
 import { useRole } from "@/provider/RoleProvider";
 import { Logo } from "@/webcomponents/landing/Logo";
 import { useTeacherSubscription } from "@/provider/SubscriptionProvider";
-import { useGetMyProfileQuery, useSignOutMutation } from "@/api/auth";
+import { useSignOutMutation } from "@/api/auth";
 import { toast } from "sonner";
 
 type Role = "admin" | "student" | "teacher";
-type NavItem = { name: string; href: string; icon: LucideIcon };
+type NavItem = { name: string; href: string; icon: AppIcon };
 
 // One icon per idea, so no two items look alike.
 const MENU_CONFIG: Record<Role, { items: NavItem[]; settingsHref: string }> = {
@@ -65,7 +65,7 @@ const MENU_CONFIG: Record<Role, { items: NavItem[]; settingsHref: string }> = {
     settingsHref: "/admin_profile",
     items: [
       { name: "Dashboard", href: "/dashboard", icon: LayoutGrid },
-      { name: "User management", href: "/users", icon: UsersRound },
+      { name: "Users", href: "/users", icon: UsersRound },
       { name: "Content library", href: "/content-library", icon: Folder },
       { name: "Mock tests", href: "/mock-tests", icon: ClipboardCheck },
       { name: "Performance", href: "/perfomance", icon: TrendingUp },
@@ -112,7 +112,7 @@ const NavLink = ({
   onNavigate,
 }: {
   href: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   label: string;
   active: boolean;
   onNavigate: () => void;
@@ -122,16 +122,16 @@ const NavLink = ({
     onClick={onNavigate}
     aria-current={active ? "page" : undefined}
     className={cn(
-      "group relative flex h-11 items-center gap-3 rounded-lg px-3 text-[0.9375rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-      active ? "bg-shell-accent text-primary-hover dark:text-blue-300" : "text-shell-secondary hover:bg-shell-subtle hover:text-shell-ink"
+      "group relative flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-[450] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+      active ? "bg-shell-accent font-medium text-primary-hover dark:text-blue-300" : "text-shell-secondary hover:bg-shell-subtle hover:text-shell-ink"
     )}
   >
-    {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-primary" />}
+    {active && <span aria-hidden="true" className="absolute inset-y-1.5 left-0 w-[3px] rounded-r-full bg-primary" />}
     <Icon
-      strokeWidth={1.75}
+      strokeWidth={1.5}
       className={cn(
-        "h-[18px] w-[18px] shrink-0 transition-colors",
-        active ? "text-primary-hover dark:text-blue-300" : "text-shell-secondary group-hover:text-shell-ink"
+        "h-5 w-5 shrink-0 transition-colors",
+        active ? "text-primary-hover dark:text-blue-300" : "text-shell-muted group-hover:text-shell-ink"
       )}
     />
     <span className="truncate">{label}</span>
@@ -197,13 +197,11 @@ const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClo
   const { role } = useRole();
   const pathname = usePathname();
   const router = useRouter();
-  const { data: me } = useGetMyProfileQuery();
   const { mutateAsync: signOut, isPending: isSignOutPending } = useSignOutMutation();
   const safeRole: Role = role === "admin" || role === "teacher" ? role : "student";
   const config = MENU_CONFIG[safeRole];
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const initials = `${me?.firstName?.charAt(0) ?? ""}${me?.lastName?.charAt(0) ?? ""}`.toUpperCase() || "U";
 
   const handleLogout = async () => {
     try {
@@ -218,14 +216,14 @@ const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClo
 
   return (
     <div className="flex h-full flex-col font-display">
-      <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-shell-border px-3 lg:h-[72px]">
+      <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-shell-border px-[18px]">
         <Link
           href="/dashboard"
           onClick={onNavigate}
           aria-label="ESOL Master dashboard"
-          className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <Logo />
+          <Logo compact />
         </Link>
         {onClose ? (
           <button
@@ -237,14 +235,14 @@ const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClo
             <X strokeWidth={1.75} className="h-[18px] w-[18px]" />
           </button>
         ) : (
-          <span className="rounded-md border border-shell-border px-1.5 py-0.5 text-overline font-medium text-shell-secondary">
+          <span className="rounded border border-shell-border px-1.5 text-xs leading-5 text-shell-muted">
             {ROLE_LABEL[safeRole]}
           </span>
         )}
       </div>
 
-      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4">
-        <div className="space-y-0.5">
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-2 pb-3 pt-4">
+        <div className="space-y-1">
           {config.items.map((item) => (
             <NavLink
               key={item.href}
@@ -258,9 +256,9 @@ const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClo
         </div>
       </nav>
 
-      <div className="shrink-0 border-t border-shell-border p-3">
+      <div className="shrink-0 border-t border-shell-border px-2 py-3">
         {safeRole === "teacher" && <TeacherPlanCard />}
-        <div className="space-y-0.5">
+        <div className="space-y-1">
           <NavLink
             href={config.settingsHref}
             icon={Settings}
@@ -271,27 +269,15 @@ const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClo
           {safeRole === "student" && (
             <NavLink href="/help" icon={LifeBuoy} label="Help & support" active={isActive("/help")} onNavigate={onNavigate} />
           )}
-        </div>
-
-        <div className="mt-3 flex items-center gap-3 rounded-xl border border-shell-border p-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white">
-            {initials}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-ui font-semibold leading-tight text-shell-ink">
-              {me ? `${me.firstName ?? ""} ${me.lastName ?? ""}`.trim() || "Your account" : "Your account"}
-            </p>
-            <p className="truncate text-xs text-shell-muted">{me?.email ?? ROLE_LABEL[safeRole]}</p>
-          </div>
+          {/* Log out also sits in the top bar's account menu; kept here for the mobile drawer. */}
           <button
             type="button"
             onClick={handleLogout}
             disabled={isSignOutPending}
-            aria-label="Log out"
-            title="Log out"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-shell-muted transition-colors hover:bg-rose-500/10 hover:text-rose-600 disabled:opacity-50"
+            className="group flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[13px] font-[450] text-shell-secondary transition-colors hover:bg-shell-subtle hover:text-shell-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
           >
-            <LogOut strokeWidth={1.75} className="h-4 w-4" />
+            <LogOut strokeWidth={1.5} className="h-5 w-5 shrink-0 text-shell-muted group-hover:text-shell-ink" />
+            Log out
           </button>
         </div>
       </div>
@@ -312,7 +298,7 @@ export const Sidebar = () => {
 
   return (
     <>
-      <aside className="sticky left-0 top-0 z-30 hidden h-screen w-[256px] shrink-0 select-none border-r border-shell-border bg-shell-surface lg:block">
+      <aside className="sticky left-0 top-0 z-30 hidden h-screen w-[240px] shrink-0 select-none border-r border-shell-border bg-shell-surface lg:block">
         <SidebarContent onNavigate={() => {}} />
       </aside>
 

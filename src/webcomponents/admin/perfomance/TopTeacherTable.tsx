@@ -1,64 +1,8 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Star } from "lucide-react";
+import { adminCard, adminCardHeader, adminCardTitle } from "../ui";
 
-function getInitials(name: string) {
-  return name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-}
-
-// const topTeachers = [
-//   {
-//     id: 1,
-//     name: "Sophie Laurent",
-//     avatar: "",
-//     students: 142,
-//     tasksCreated: 87,
-//     avgScore: 88,
-//     rating: 4.9,
-//   },
-//   {
-//     id: 2,
-//     name: "James Owens",
-//     avatar: "",
-//     students: 128,
-//     tasksCreated: 74,
-//     avgScore: 83,
-//     rating: 4.7,
-//   },
-//   {
-//     id: 3,
-//     name: "Carlos Ruiz",
-//     avatar: "",
-//     students: 116,
-//     tasksCreated: 68,
-//     avgScore: 79,
-//     rating: 4.6,
-//   },
-//   {
-//     id: 4,
-//     name: "Lucas Martin",
-//     avatar: "",
-//     students: 104,
-//     tasksCreated: 61,
-//     avgScore: 75,
-//     rating: 4.4,
-//   },
-//   {
-//     id: 5,
-//     name: "Priya Nair",
-//     avatar: "",
-//     students: 97,
-//     tasksCreated: 55,
-//     avgScore: 71,
-//     rating: 4.2,
-//   },
-// ];
+const initials = (name: string) =>
+  name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
 
 export interface TopTeacher {
   id: string;
@@ -67,94 +11,53 @@ export interface TopTeacher {
   students: number;
   tasksCreated: number;
   avgScore: number; // percentage
-  rating: number;   // out of 5
 }
 
-export const TopTeachersTable = ({ topTeachers }: { topTeachers: TopTeacher[] }) => {
-  console.log("Top Teachers Data:", topTeachers); // Debug log
-  return (
-  <Card className="rounded-2xl border border-gray-100 shadow-sm">
-    <CardHeader className="pb-3">
-      <CardTitle className="text-base font-semibold text-gray-800">
-        Top Performing Teachers
-      </CardTitle>
-    </CardHeader>
-    <CardContent className="p-0">
+const th = "px-5 py-2.5 text-left text-xs font-medium text-shell-muted";
+const td = "px-5 py-3 text-sm text-shell-secondary tabular-nums";
+
+export const TopTeachersTable = ({ topTeachers }: { topTeachers: TopTeacher[] }) => (
+  <section className={`${adminCard} min-w-0 overflow-hidden`}>
+    <div className={adminCardHeader}>
+      <h2 className={adminCardTitle}>Top teachers</h2>
+      <span className="text-xs text-shell-muted">By average learner score</span>
+    </div>
+    {topTeachers.length === 0 ? (
+      <div className="px-5 py-12 text-center">
+        <p className="text-sm font-medium text-shell-ink">No teachers yet</p>
+        <p className="mt-1 text-sm text-shell-muted">Teachers appear here once they have classes.</p>
+      </div>
+    ) : (
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead>
-            <tr className="bg-gray-100">
-              {[
-                "Teacher",
-                "Students",
-                "Tasks Created",
-                "Avg. Student Score",
-                "Rating",
-              ].map((h) => (
-                <th
-                  key={h}
-                  className="py-3 px-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wide first:rounded-tl-none last:rounded-tr-none"
-                >
-                  {h}
-                </th>
-              ))}
+          <thead className="border-b border-shell-border bg-shell-subtle/60">
+            <tr>
+              <th className={th}>Teacher</th>
+              <th className={th}>Learners</th>
+              <th className={th}>Activities created</th>
+              <th className={th}>Average score</th>
             </tr>
           </thead>
-          <tbody>
-            {topTeachers.map((teacher, idx) => (
-              <tr
-                key={teacher.id}
-                className={`border-b border-gray-100 transition-colors hover:bg-gray-50/60 ${
-                  idx === topTeachers.length - 1 ? "border-b-0" : ""
-                }`}
-              >
-                {/* Teacher */}
-                <td className="py-3.5 px-5">
+          <tbody className="divide-y divide-shell-border">
+            {topTeachers.map((t) => (
+              <tr key={t.id} className="transition-colors hover:bg-shell-subtle/60">
+                <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
-                    <Avatar className="h-8 w-8 shrink-0">
-                      {teacher.avatar && <AvatarImage src={teacher.avatar} />}
-                      <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
-                        {getInitials(teacher.name)}
-                      </AvatarFallback>
+                    <Avatar className="h-7 w-7 shrink-0">
+                      {t.avatar && <AvatarImage src={t.avatar} alt="" />}
+                      <AvatarFallback className="bg-shell-accent text-xs font-medium text-primary">{initials(t.name)}</AvatarFallback>
                     </Avatar>
-                    <span className="text-sm font-semibold text-gray-800">
-                      {teacher.name}
-                    </span>
+                    <span className="text-sm font-medium text-shell-ink">{t.name}</span>
                   </div>
                 </td>
-
-                {/* Students */}
-                <td className="py-3.5 px-5">
-                  <span className="text-sm text-gray-700 font-medium">
-                    {teacher.students}
-                  </span>
-                </td>
-
-                {/* Tasks Created */}
-                <td className="py-3.5 px-5">
-                  <span className="text-sm text-gray-700 font-medium">
-                    {teacher.tasksCreated}
-                  </span>
-                </td>
-
-                {/* Avg. Student Score */}
-                <td className="py-3.5 px-5">
-                  <div className="flex items-center gap-3 min-w-35">
-                    <Progress value={teacher.avgScore} className="h-2 flex-1" />
-                    <span className="text-xs font-semibold text-gray-600 w-9 shrink-0">
-                      {teacher.avgScore}%
-                    </span>
-                  </div>
-                </td>
-
-                {/* Rating */}
-                <td className="py-3.5 px-5">
-                  <div className="flex items-center gap-1">
-                    <Star size={14} className="text-amber-400 fill-amber-400" />
-                    <span className="text-sm font-semibold text-gray-700">
-                      {teacher.rating}
-                    </span>
-                    <span className="text-xs text-gray-400">/5.0</span>
+                <td className={td}>{t.students}</td>
+                <td className={td}>{t.tasksCreated}</td>
+                <td className="px-5 py-3">
+                  <div className="flex min-w-36 items-center gap-3">
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-shell-ink/10">
+                      <div className="h-full rounded-full bg-primary" style={{ width: `${t.avgScore}%` }} />
+                    </div>
+                    <span className="w-9 shrink-0 text-xs font-medium text-shell-secondary tabular-nums">{t.avgScore}%</span>
                   </div>
                 </td>
               </tr>
@@ -162,6 +65,6 @@ export const TopTeachersTable = ({ topTeachers }: { topTeachers: TopTeacher[] })
           </tbody>
         </table>
       </div>
-    </CardContent>
-  </Card>
-)};
+    )}
+  </section>
+);

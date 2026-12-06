@@ -1,146 +1,69 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHeading } from "@/webcomponents/reusable";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Download, FileText, Loader2 } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { SectionHeading } from "@/webcomponents/reusable";
 import { useExportAdminReportMutation } from "@/api/admin";
+import { adminBtnSecondary, adminCard, adminCardHeader, adminCardTitle, downloadBlob } from "../ui";
 
-// ─── Real report definitions (each backed by a live CSV export endpoint) ────
-
-interface ReportDef {
-  type: string;
-  title: string;
-  description: string;
-}
-
-const REPORTS: ReportDef[] = [
-  {
-    type: "user_activity",
-    title: "User Activity Report",
-    description: "Every registered user — role, status, and join date.",
-  },
-  {
-    type: "teacher_performance",
-    title: "Teacher Performance Summary",
-    description: "Students, tasks created, and average score per teacher.",
-  },
-  {
-    type: "learner_progress",
-    title: "Learner Progress & Completion Stats",
-    description: "Average learner score by month.",
-  },
-  {
-    type: "task_log",
-    title: "Task Submission & Approval Log",
-    description: "Every task — type, status, creator, and creation date.",
-  },
-  {
-    type: "platform_engagement",
-    title: "Platform Engagement Overview",
-    description: "30-day active-user metrics and daily engagement.",
-  },
-  {
-    type: "revenue_subscriptions",
-    title: "Revenue & Subscription Analytics",
-    description: "Every subscription — plan, billing status, and price.",
-  },
+// Each report is a live CSV export from the server (GET /admin/reports/export?type=…).
+const REPORTS = [
+  { type: "user_activity", title: "Users", description: "Every user with their role, status and join date." },
+  { type: "teacher_performance", title: "Teacher performance", description: "Learners, activities created and average score for each teacher." },
+  { type: "learner_progress", title: "Learner progress", description: "Average learner score by month." },
+  { type: "task_log", title: "Activity log", description: "Every activity with its type, status, author and date created." },
+  { type: "platform_engagement", title: "Engagement", description: "Active users over the last 30 days, day by day." },
+  { type: "revenue_subscriptions", title: "Revenue and subscriptions", description: "Every subscription with its plan, billing status and price." },
 ];
-
-// ─── Child: Report Row ────────────────────────────────────────────────────────
-
-const ReportRow = ({
-  report,
-  onDownload,
-  isDownloading,
-}: {
-  report: ReportDef;
-  onDownload: (type: string) => void;
-  isDownloading: boolean;
-}) => (
-  <div className="flex items-center justify-between py-4 gap-4">
-    {/* Left */}
-    <div className="flex flex-col gap-1">
-      <span className="text-sm font-semibold text-gray-800">
-        {report.title}
-      </span>
-      <span className="text-xs text-gray-400">{report.description}</span>
-    </div>
-
-    {/* Right */}
-    <button
-      onClick={() => onDownload(report.type)}
-      disabled={isDownloading}
-      className="flex items-center gap-1.5 shrink-0 text-primary hover:text-primary/80 text-xs font-medium disabled:opacity-50"
-    >
-      {isDownloading ? (
-        <Loader2 size={16} className="animate-spin" />
-      ) : (
-        <Download size={16} />
-      )}
-      Download CSV
-    </button>
-  </div>
-);
-
-// ─── Main: Report ─────────────────────────────────────────────────────────────
 
 export const Report = () => {
   const { mutate: exportReport } = useExportAdminReportMutation();
-  const [downloadingType, setDownloadingType] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState<string | null>(null);
 
-  const handleDownload = (type: string) => {
-    setDownloadingType(type);
+  const download = (type: string) => {
+    setDownloading(type);
     exportReport(type, {
-      onSuccess: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `${type}.csv`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.URL.revokeObjectURL(url);
-        setDownloadingType(null);
-      },
-      onError: () => {
-        toast.error("Failed to generate report");
-        setDownloadingType(null);
-      },
+      onSuccess: (blob) => downloadBlob(blob, `${type}.csv`),
+      onError: () => toast.error("Couldn't create the report. Try again."),
+      onSettled: () => setDownloading(null),
     });
   };
 
   return (
     <div className="flex flex-col gap-6">
-      <SectionHeading heading="Reports" />
+      <SectionHeading heading="Reports" subheading="Download platform data as CSV files for Excel or Google Sheets" />
 
-      <Card className="rounded-2xl border border-gray-100 shadow-sm">
-        <CardHeader className="pb-3 flex flex-row items-center gap-2">
-          <FileText size={18} className="text-gray-400" />
-          <CardTitle className="text-base font-semibold text-gray-800">
-            Available Reports
-          </CardTitle>
-        </CardHeader>
-
-        <Separator />
-
-        <CardContent className="p-0">
-          {REPORTS.map((report, idx) => (
-            <div key={report.type}>
-              <div className="px-6">
-                <ReportRow
-                  report={report}
-                  onDownload={handleDownload}
-                  isDownloading={downloadingType === report.type}
-                />
+      <section className={adminCard}>
+        <div className={adminCardHeader}>
+          <h2 className={adminCardTitle}>Reports</h2>
+          <span className="text-xs text-shell-muted">{REPORTS.length} reports</span>
+        </div>
+        <ul className="divide-y divide-shell-border">
+          {REPORTS.map((report) => (
+            <li key={report.type} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-shell-ink">{report.title}</p>
+                <p className="mt-0.5 text-sm text-shell-muted">{report.description}</p>
               </div>
-              {idx < REPORTS.length - 1 && <Separator />}
-            </div>
+              <button
+                type="button"
+                onClick={() => download(report.type)}
+                disabled={downloading === report.type}
+                aria-label={`Download ${report.title} CSV`}
+                className={adminBtnSecondary}
+              >
+                {downloading === report.type ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Download strokeWidth={1.75} className="h-4 w-4 text-shell-muted" />
+                )}
+                Download
+              </button>
+            </li>
           ))}
-        </CardContent>
-      </Card>
+        </ul>
+      </section>
     </div>
   );
 };

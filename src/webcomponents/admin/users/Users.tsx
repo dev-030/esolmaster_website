@@ -5,13 +5,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { TabKey, UserTabs } from "./UserTab";
 import { User, UserRow } from "./UserRow";
 import { Pagination, SectionHeading } from "@/webcomponents/reusable";
-import { DeleteDialog } from "@/webcomponents/sameroute/class/dialogs";
 import { useGetAdminUsersQuery } from "@/api/admin/query";
 import { getAdminUsers } from "@/api/admin/api";
-import { Loader2, Search, X, Users as UsersIcon, GraduationCap, BookOpen, UserCheck } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { CircleCheck, GraduationCap, School, UsersRound, type AppIcon } from "@/webcomponents/ui/icons";
+import { adminCard, adminStatValue } from "../ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 10;
 
 // Helper function to transform API response to User interface
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,7 +24,7 @@ const transformApiUser = (apiUser: any): User => ({
   role: apiUser.role === "teacher" ? "Teacher" : apiUser.role === "student" ? "Student" : "Admin",
   subscription: apiUser.subscription ?? (apiUser.role === "teacher" ? { planName: "Free", planType: "FREE" } : null),
   status: apiUser.isActive ? "Active" : "Inactive",
-  joined: new Date(apiUser.joinedAt).toISOString().split('T')[0], // yyyy-mm-dd
+  joined: new Date(apiUser.joinedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
   lastActive: apiUser.lastActive 
     ? getTimeAgo(new Date(apiUser.lastActive))
     : "Never",
@@ -59,7 +60,7 @@ export const Users = () => {
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [cachedSummary, setCachedSummary] = useState<any>(null);
 
   // Debounce search input by 250ms to keep input responsive while avoiding spam requests
@@ -130,254 +131,133 @@ export const Users = () => {
     setPage(1); // Reset to first page when tab changes
   };
   
-  const handleView = (user: User) => {
-    // Implement view logic - could open a modal or navigate to user details
-    console.log("View user:", user);
-  };
-  
-  // Error state
-  if (isError && !apiResponse && !summary) {
-    return (
-      <div className="flex flex-col gap-6">
-        <SectionHeading
-          heading="User Management"
-          subheading="Manage learner and instructor accounts, role permissions, and platform activity."
-        />
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80">
-          <UserTabs active={activeTab} onChange={handleTabChange} />
-        </div>
-        <div className="bg-white rounded-xl border border-slate-200/70 shadow-none p-12">
-          <div className="flex flex-col items-center justify-center gap-3 text-slate-500">
-            <p className="text-xs sm:text-[13px] font-medium">Failed to load users</p>
-            <button 
-              onClick={() => refetch()}
-              className="text-xs sm:text-[13px] font-medium text-primary hover:text-primary/90 cursor-pointer"
-            >
-              Try again
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-  
+  const stats: { label: string; value?: number; icon: AppIcon }[] = [
+    { label: "Total users", value: summary?.totalUsers, icon: UsersRound },
+    { label: "Learners", value: summary?.totalStudents, icon: GraduationCap },
+    { label: "Teachers", value: summary?.totalTeachers, icon: School },
+    { label: "Active users", value: summary?.activeUsers, icon: CircleCheck },
+  ];
+  const th = "px-5 py-2.5 text-left text-xs font-medium text-shell-muted";
+  const loadingRows = isLoading || (isFetching && users.length === 0);
+
   return (
     <div className="flex flex-col gap-6">
-      <SectionHeading
-        heading="User Management"
-        subheading="Manage learner and instructor accounts, role permissions, and platform activity."
-      />
+      <SectionHeading heading="Users" subheading="Learners, teachers and admins on the platform" />
 
-      {/* Stats Summary - Skeletons during load, then persistent static values */}
-      {summary ? (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Total Users */}
-          <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-shell-secondary">Total Users</span>
-              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
-                {summary.totalUsers}
-              </span>
+      <section aria-label="User numbers" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map(({ label, value, icon: Icon }) => (
+          <div key={label} className={`${adminCard} p-5`}>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-medium text-shell-secondary">{label}</p>
+              <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-shell-muted" />
             </div>
-            <div className="h-9 w-9 rounded-lg bg-slate-100/80 border border-slate-200/60 flex items-center justify-center text-slate-600 shrink-0">
-              <UsersIcon className="w-4 h-4" />
-            </div>
+            {summary ? (
+              <p className={`mt-3 ${adminStatValue}`}>{value ?? 0}</p>
+            ) : (
+              <Skeleton className="mt-3 h-8 w-14 bg-shell-ink/10" />
+            )}
           </div>
+        ))}
+      </section>
 
-          {/* Students */}
-          <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-shell-secondary">Students</span>
-              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
-                {summary.totalStudents}
-              </span>
-            </div>
-            <div className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-              <GraduationCap className="w-4 h-4" />
-            </div>
-          </div>
-
-          {/* Teachers */}
-          <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-shell-secondary">Teachers</span>
-              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
-                {summary.totalTeachers}
-              </span>
-            </div>
-            <div className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-              <BookOpen className="w-4 h-4" />
-            </div>
-          </div>
-
-          {/* Active Users */}
-          <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-shell-secondary">Active Users</span>
-              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
-                {summary.activeUsers}
-              </span>
-            </div>
-            <div className="h-9 w-9 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-600 shrink-0">
-              <UserCheck className="w-4 h-4" />
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
-              <div className="flex flex-col gap-2">
-                <Skeleton className="h-3.5 w-16 bg-slate-100" />
-                <Skeleton className="h-7 w-12 bg-slate-100" />
-              </div>
-              <Skeleton className="h-9 w-9 rounded-lg bg-slate-100 shrink-0" />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Tabs and Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80">
-        <UserTabs active={activeTab} onChange={handleTabChange} />
-        <div className="pb-2.5 sm:pb-2.5">
+      <section className={`${adminCard} min-w-0 overflow-hidden`}>
+        <div className="flex flex-col gap-3 border-b border-shell-border px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <UserTabs active={activeTab} onChange={handleTabChange} />
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-shell-muted" />
             <input
-              type="text"
-              placeholder="Search users..."
+              type="search"
+              aria-label="Search users"
+              placeholder="Search by name or email"
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
-                setPage(1); // Reset to first page on search
+                setPage(1);
               }}
-              className="h-9 pl-9 pr-8 text-xs sm:text-[13px] rounded-lg border border-slate-200/80 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors shadow-none w-full sm:w-64"
+              className="h-9 w-full rounded-lg border border-shell-border bg-shell-surface pl-9 pr-8 text-sm text-shell-ink placeholder:text-shell-muted transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:w-72 [&::-webkit-search-cancel-button]:hidden"
             />
             {searchTerm && (
               <button
                 type="button"
+                aria-label="Clear search"
                 onClick={() => {
                   setSearchTerm("");
                   setPage(1);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-shell-muted hover:text-shell-ink"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
         </div>
-      </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-xl border border-slate-200/70 shadow-none overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/50">
-                {[
-                  "User",
-                  "Role",
-                  "Plan",
-                  "Status",
-                  "Joined",
-                  "Last Active",
-                  "Actions",
-                ].map((h) => (
-                  <th
-                    key={h}
-                    className="py-3 px-4 sm:px-5 text-left text-xs font-semibold text-slate-600 tracking-normal"
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {(isLoading || (isFetching && users.length === 0)) ? (
-                [1, 2, 3, 4, 5, 6].map((i) => (
-                  <tr key={i} className="border-b border-slate-100/80">
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <div className="flex items-center gap-3">
-                        <Skeleton className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-slate-100 shrink-0" />
-                        <div className="flex flex-col gap-1.5">
-                          <Skeleton className="h-3.5 w-28 bg-slate-100" />
-                          <Skeleton className="h-3 w-36 bg-slate-100" />
+        {isError && !apiResponse ? (
+          <div className="px-5 py-12 text-center">
+            <p className="text-sm font-medium text-shell-ink">Couldn&apos;t load users</p>
+            <button type="button" onClick={() => refetch()} className="mt-2 text-sm font-medium text-primary hover:underline">
+              Try again
+            </button>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-shell-border bg-shell-subtle/60">
+                <tr>
+                  <th className={th}>User</th>
+                  <th className={th}>Role</th>
+                  <th className={th}>Plan</th>
+                  <th className={th}>Status</th>
+                  <th className={th}>Joined</th>
+                  <th className={th}>Last active</th>
+                  <th className={th}><span className="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-shell-border">
+                {loadingRows ? (
+                  Array.from({ length: PAGE_SIZE }, (_, i) => (
+                    <tr key={i}>
+                      <td className="px-5 py-3">
+                        <div className="flex items-center gap-3">
+                          <Skeleton className="h-8 w-8 shrink-0 rounded-full bg-shell-ink/10" />
+                          <div className="space-y-1.5">
+                            <Skeleton className="h-3.5 w-28 bg-shell-ink/10" />
+                            <Skeleton className="h-3 w-40 bg-shell-ink/10" />
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <Skeleton className="h-5 w-16 rounded-md bg-slate-100" />
-                    </td>
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <Skeleton className="h-5 w-14 rounded-md bg-slate-100" />
-                    </td>
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <Skeleton className="h-5 w-16 rounded-md bg-slate-100" />
-                    </td>
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <Skeleton className="h-3.5 w-20 bg-slate-100" />
-                    </td>
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <Skeleton className="h-3.5 w-16 bg-slate-100" />
-                    </td>
-                    <td className="py-3 sm:py-3.5 px-4 sm:px-5">
-                      <Skeleton className="h-7 w-7 rounded-lg bg-slate-100" />
+                      </td>
+                      {[16, 12, 14, 20, 16, 10].map((w, j) => (
+                        <td key={j} className="px-5 py-3">
+                          <Skeleton className="h-4 bg-shell-ink/10" style={{ width: w * 4 }} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                ) : users.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="px-5 py-12 text-center">
+                      <p className="text-sm font-medium text-shell-ink">No users found</p>
+                      {debouncedSearch && <p className="mt-1 text-sm text-shell-muted">Try another name or email.</p>}
                     </td>
                   </tr>
-                ))
-              ) : users.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={7}
-                    className="py-12 text-center text-xs sm:text-[13px] text-slate-400"
-                  >
-                    No users found.
-                  </td>
-                </tr>
-              ) : (
-                users.map((user) => (
-                  <UserRow
-                    key={user.id}
-                    user={user}
-                    onView={handleView}
-                    onDelete={(u) => setDeleteTarget(u)}
-                  />
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        
-        {/* Pagination */}
-        {totalItems > PAGE_SIZE && (
-          <div className="border-t border-slate-100">
-            <Pagination
-              page={page}
-              totalItems={totalItems}
-              pageSize={PAGE_SIZE}
-              onPageChange={setPage}
-              className="border-t-0 bg-white"
-            />
+                ) : (
+                  users.map((user) => <UserRow key={user.id} user={user} />)
+                )}
+              </tbody>
+            </table>
           </div>
         )}
-      </div>
-      
-      {/* Delete Dialog */}
-      <DeleteDialog
-        open={!!deleteTarget}
-        onOpenChange={(v) => {
-          if (!v) setDeleteTarget(null);
-        }}
-        title="Delete User"
-        description={`Are you sure you want to delete ${deleteTarget?.name}? This action cannot be undone.`}
-        onConfirm={() => {
-          // Implement delete logic here
-          console.log("Delete user:", deleteTarget);
-          setDeleteTarget(null);
-        }}
-        // loading={deleteUserMutation.isPending}
-      />
+
+        {totalItems > PAGE_SIZE && (
+          <Pagination
+            page={page}
+            totalItems={totalItems}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+            className="rounded-b-xl border-t border-shell-border bg-transparent"
+          />
+        )}
+      </section>
     </div>
   );
 };

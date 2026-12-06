@@ -1,46 +1,35 @@
-import { TrendingDown, TrendingUp } from "lucide-react";
+import { Minus, TrendingDown, TrendingUp, type AppIcon } from "@/webcomponents/ui/icons";
+import { adminCard, adminStatValue } from "../ui";
 
 export interface StatCard {
   title: string;
   value: number;
-  icon: React.ReactNode;
-  bgColor: string;
-  borderColor: string;
-  iconColor: string;
+  icon: AppIcon;
   change: number;
 }
 
 export const StatCardItem = ({ card }: { card: StatCard }) => {
-  const isPositive = card.change >= 0;
+  const { icon: Icon } = card;
+  const Trend = card.change > 0 ? TrendingUp : card.change < 0 ? TrendingDown : Minus;
+  const tone = card.change > 0 ? "text-emerald-600 dark:text-emerald-400" : card.change < 0 ? "text-rose-600 dark:text-rose-400" : "text-shell-muted";
   return (
-    <div
-      className="rounded-2xl p-5 border flex flex-col gap-3"
-      style={{ backgroundColor: card.bgColor, borderColor: card.borderColor }}
-    >
-      {/* Icon + Title row */}
-      <div className="flex items-center gap-3">
-        <span style={{ color: card.iconColor }}>{card.icon}</span>
-        <span className="text-sm font-medium text-gray-600">{card.title}</span>
+    <div className={`${adminCard} p-5`}>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-shell-secondary">{card.title}</p>
+        <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-shell-muted" />
       </div>
-
-      {/* Value */}
-      <div className="text-2xl font-bold text-gray-900 pl-0.5">
-        {card.value.toLocaleString()}
-      </div>
-
-      {/* Change */}
-      <div className="flex items-center gap-1.5 text-xs font-medium">
-        {isPositive ? (
-          <TrendingUp size={13} className="text-emerald-500" />
+      <p className={`mt-3 ${adminStatValue}`}>{card.value.toLocaleString()}</p>
+      <p className={`mt-3 flex items-center gap-1.5 text-xs font-medium ${tone}`}>
+        <Trend strokeWidth={2} aria-hidden="true" className="h-3.5 w-3.5" />
+        {card.change === 0 ? (
+          <span className="font-normal">Same as last month</span>
         ) : (
-          <TrendingDown size={13} className="text-red-500" />
+          <>
+            <span className="tabular-nums">{card.change > 0 ? "+" : ""}{card.change}%</span>{" "}
+            <span className="font-normal text-shell-muted">on last month</span>
+          </>
         )}
-        <span className={isPositive ? "text-emerald-600" : "text-red-500"}>
-          {isPositive ? "+" : ""}
-          {card.change}%
-        </span>
-        <span className="text-gray-400 font-normal">from last month</span>
-      </div>
+      </p>
     </div>
   );
 };

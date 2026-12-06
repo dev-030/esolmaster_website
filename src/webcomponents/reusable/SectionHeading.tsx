@@ -22,7 +22,7 @@ export const SectionHeading = ({
         {heading}
       </h1>
       {subheading && (
-        <p className={cn("mt-1 text-sm font-normal text-shell-secondary", subheadingClassName)}>
+        <p className={cn("mt-1 text-[0.9375rem] font-normal text-shell-secondary", subheadingClassName)}>
           {subheading}
         </p>
       )}

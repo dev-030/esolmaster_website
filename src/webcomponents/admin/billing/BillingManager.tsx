@@ -1,19 +1,13 @@
 'use client';
 
 import { useState } from "react";
-import {
-  Package as PackageIcon,
-  Plus,
-  DollarSign,
-  Users,
-  Star,
-  Zap,
-} from "lucide-react";
+import { CreditCard, Plus, Star, UsersRound, Zap } from "@/webcomponents/ui/icons";
+import { SectionHeading } from "@/webcomponents/reusable";
+import { adminBtnPrimary, adminCard } from "../ui";
 import { SubscribersTable } from "./SubscriberTable";
 import { PackageCard, PackageCardSkeleton, type BillingPackage } from "./PackageCard";
 import { PackageDialog } from "./PackageForm";
 import { PremiumTasksDialog } from "./PremiumTasksDialog";
-import { Button } from "@/components/ui/button";
 import { StatCard } from "./StatCard";
 import { useGetAdminBillingOverview, useGetAdminPlans } from "@/api/payment";
 
@@ -39,98 +33,26 @@ export const AdminBillingManager = () => {
 
   return (
     <div className="w-full space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">Package Management</h1>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Manage subscription packages, pricing plans &amp; subscribers
-          </p>
-        </div>
-        <Button
-          className="h-9 rounded-lg bg-primary hover:bg-primary/90 text-white text-xs sm:text-sm font-medium px-4 shadow-none gap-1.5 self-start sm:self-auto"
-          onClick={() => setCreatingPkg(true)}
-        >
-          <Plus className="h-4 w-4" />
-          New Package
-        </Button>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading heading="Packages" subheading="Teacher plans, prices and who subscribes" />
+        <button type="button" className={adminBtnPrimary} onClick={() => setCreatingPkg(true)}>
+          <Plus strokeWidth={2} className="h-4 w-4" />
+          New package
+        </button>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          label="Monthly Revenue"
-          value={formattedRevenue}
-          sub="vs last month"
-          trend={
-            revenue?.percentageChange !== undefined
-              ? `${revenue.percentageChange >= 0 ? "+" : ""}${revenue.percentageChange}%`
-              : undefined
-          }
-          trendUp={(revenue?.percentageChange ?? 0) >= 0}
-          icon={DollarSign}
-          iconBg="bg-emerald-50 text-emerald-600 border border-emerald-200/60"
-          iconColor="text-emerald-600"
-          isLoading={isLoadingOverview}
-        />
-        <StatCard
-          label="Paid Subscribers"
-          value={paidSubscribers?.currentMonth || 0}
-          sub="vs last month"
-          trend={
-            paidSubscribers?.percentageChange !== undefined
-              ? `${paidSubscribers.percentageChange >= 0 ? "+" : ""}${paidSubscribers.percentageChange}%`
-              : undefined
-          }
-          trendUp={(paidSubscribers?.percentageChange ?? 0) >= 0}
-          icon={Users}
-          iconBg="bg-blue-50 text-blue-600 border border-blue-200/60"
-          iconColor="text-blue-600"
-          isLoading={isLoadingOverview}
-        />
-        <StatCard
-          label="Basic Subscribers"
-          value={basicPlanSubscribers?.currentMonth || 0}
-          sub="basic tier"
-          trend={
-            basicPlanSubscribers?.percentageChange !== undefined
-              ? `${basicPlanSubscribers.percentageChange >= 0 ? "+" : ""}${basicPlanSubscribers.percentageChange}%`
-              : undefined
-          }
-          trendUp={(basicPlanSubscribers?.percentageChange ?? 0) >= 0}
-          icon={Star}
-          iconBg="bg-violet-50 text-violet-600 border border-violet-200/60"
-          iconColor="text-violet-600"
-          isLoading={isLoadingOverview}
-        />
-        <StatCard
-          label="Pro Subscribers"
-          value={proPlanSubscribers?.currentMonth || 0}
-          sub="pro tier"
-          trend={
-            proPlanSubscribers?.percentageChange !== undefined
-              ? `${proPlanSubscribers.percentageChange >= 0 ? "+" : ""}${proPlanSubscribers.percentageChange}%`
-              : undefined
-          }
-          trendUp={(proPlanSubscribers?.percentageChange ?? 0) >= 0}
-          icon={Zap}
-          iconBg="bg-indigo-50 text-indigo-600 border border-indigo-200/60"
-          iconColor="text-indigo-600"
-          isLoading={isLoadingOverview}
-        />
-      </div>
+      <section aria-label="Subscription numbers" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard label="Revenue this month" value={formattedRevenue} change={revenue?.percentageChange} icon={CreditCard} isLoading={isLoadingOverview} />
+        <StatCard label="Paid subscribers" value={paidSubscribers?.currentMonth || 0} change={paidSubscribers?.percentageChange} icon={UsersRound} isLoading={isLoadingOverview} />
+        <StatCard label="Basic plan" value={basicPlanSubscribers?.currentMonth || 0} change={basicPlanSubscribers?.percentageChange} icon={Star} isLoading={isLoadingOverview} />
+        <StatCard label="Pro plan" value={proPlanSubscribers?.currentMonth || 0} change={proPlanSubscribers?.percentageChange} icon={Zap} isLoading={isLoadingOverview} />
+      </section>
 
       {/* Packages Section */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <PackageIcon className="h-4 w-4 text-slate-500" />
-          <h2 className="text-sm font-semibold text-slate-900">Packages</h2>
-          {!isLoadingPlans && (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200/60">
-              {packages.length}
-            </span>
-          )}
-        </div>
+        <h2 className="text-[0.9375rem] font-medium text-shell-ink">
+          Plans{!isLoadingPlans && <span className="ml-2 font-normal text-shell-muted tabular-nums">{packages.length}</span>}
+        </h2>
 
         {isLoadingPlans ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -139,8 +61,9 @@ export const AdminBillingManager = () => {
             <PackageCardSkeleton />
           </div>
         ) : packages.length === 0 ? (
-          <div className="rounded-xl border border-slate-200/70 bg-white p-8 text-center shadow-none">
-            <p className="text-sm text-slate-500">No packages created yet.</p>
+          <div className={`${adminCard} p-8 text-center`}>
+            <p className="text-sm font-medium text-shell-ink">No plans yet</p>
+            <p className="mt-1 text-sm text-shell-muted">Create a package so teachers can subscribe.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

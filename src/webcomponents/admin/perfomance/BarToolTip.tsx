@@ -1,18 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-
+import { adminTooltip } from "../ui";
 
 export const BarTooltip = ({ active, payload, label }: any) => {
-  if (!active || !payload?.length) return null
+  if (!active || !payload?.length) return null;
   return (
-    <div className="bg-white border border-gray-100 shadow-lg rounded-xl px-4 py-3 text-xs">
-      <p className="font-semibold text-gray-700 mb-1.5">{label}</p>
+    <div className={adminTooltip}>
+      <p className="mb-1 font-medium text-shell-ink">{label}</p>
       {payload.map((p: any) => (
-        <div key={p.name} className="flex items-center gap-2 mb-0.5">
-          <span className="w-2 h-2 rounded-full inline-block" style={{ background: p.color }} />
-          <span className="text-gray-500">{p.name}:</span>
-          <span className="font-semibold text-gray-700">{p.value}</span>
+        <div key={p.name} className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
+          {p.name}
+          <span className="ml-auto pl-3 font-medium text-shell-ink tabular-nums">{p.value}</span>
         </div>
       ))}
     </div>
-  )
-}
+  );
+};

@@ -20,15 +20,15 @@ import {
   TrendingUp,
   UserPlus,
   UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/webcomponents/ui/icons";
 
 type Stat = {
   label: string;
   value: number;
   change: number;
   direction: "increase" | "decrease" | "neutral";
-  icon: LucideIcon;
+  icon: AppIcon;
 };
 
 const StatCard = ({ stat }: { stat: Stat }) => {
@@ -45,11 +45,9 @@ const StatCard = ({ stat }: { stat: Stat }) => {
     <div className="rounded-xl border border-shell-border bg-shell-surface p-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-shell-secondary">{stat.label}</p>
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-shell-subtle text-shell-muted">
-          <Icon strokeWidth={1.75} aria-hidden="true" className="h-[18px] w-[18px]" />
-        </span>
+        <Icon strokeWidth={1.5} aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-shell-muted" />
       </div>
-      <p className="mt-3 text-[2rem] font-semibold leading-none tracking-[-0.02em] text-shell-ink tabular-nums">
+      <p className="mt-3 text-[2rem] font-medium leading-none tracking-[-0.02em] text-shell-ink tabular-nums">
         {stat.value.toLocaleString("en-GB")}
       </p>
       <p className={`mt-3 flex items-center gap-1.5 text-xs font-medium ${tone}`}>
@@ -83,7 +81,7 @@ export const AdminDashboard = () => {
   const waiting = pending?.meta?.total;
   const stat = (
     label: string,
-    icon: LucideIcon,
+    icon: AppIcon,
     item?: { value?: number; changePercentage?: number; direction?: Stat["direction"] }
   ): Stat => ({
     label,
@@ -158,7 +156,7 @@ export const AdminDashboard = () => {
           <RecentActivityPanel activities={data?.recentActivities || []} isLoading={isLoading && !data} />
         </div>
         <nav aria-labelledby="shortcuts-heading" className="flex flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
-          <h2 id="shortcuts-heading" className="border-b border-shell-border px-5 py-4 text-[0.9375rem] font-semibold text-shell-ink">Shortcuts</h2>
+          <h2 id="shortcuts-heading" className="border-b border-shell-border px-5 py-4 text-[0.9375rem] font-medium text-shell-ink">Shortcuts</h2>
           <ul className="px-2 py-2">
             {SHORTCUTS.map(({ label, hint, href, icon: Icon }) => (
               <li key={href}>
@@ -166,14 +164,12 @@ export const AdminDashboard = () => {
                   href={href}
                   className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-shell-subtle focus-visible:outline-2 focus-visible:outline-primary"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-shell-subtle text-shell-secondary transition-colors group-hover:bg-shell-accent group-hover:text-primary">
-                    <Icon strokeWidth={1.75} className="h-4 w-4" />
-                  </span>
+                  <Icon strokeWidth={1.5} aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-shell-muted transition-colors group-hover:text-shell-ink" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-shell-ink">{label}</span>
+                    <span className="block text-sm font-medium text-shell-ink">{label}</span>
                     <span className="block truncate text-xs text-shell-muted">{hint}</span>
                   </span>
-                  <ChevronRight strokeWidth={1.75} className="h-4 w-4 shrink-0 text-shell-muted transition-transform group-hover:translate-x-0.5" />
+                  <ChevronRight strokeWidth={1.5} className="h-4 w-4 shrink-0 text-shell-muted transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}

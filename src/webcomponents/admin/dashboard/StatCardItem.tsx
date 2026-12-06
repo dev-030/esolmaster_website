@@ -1,4 +1,4 @@
-import { TrendingDown, TrendingUp } from "lucide-react";
+import { TrendingDown, TrendingUp } from "@/webcomponents/ui/icons";
 
 export interface StatCard {
   title: string;

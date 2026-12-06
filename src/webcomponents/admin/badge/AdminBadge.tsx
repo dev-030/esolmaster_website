@@ -23,17 +23,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
+import { SectionHeading } from "@/webcomponents/reusable";
+import { adminBtnPrimary, adminBtnSecondary, adminCard, adminCardHeader, adminCardTitle } from "../ui";
 
 const conditionTypes: BadgeConditionType[] = [
   "COMPLETE_TASKS_WITHIN_DAYS",
@@ -46,14 +40,23 @@ const conditionTypes: BadgeConditionType[] = [
 ];
 
 const conditionLabels: Record<BadgeConditionType, string> = {
-  COMPLETE_TASKS_WITHIN_DAYS: "Complete Tasks Within Days",
-  SCORE_PERCENTAGE: "Score Percentage",
-  CONSECUTIVE_SCORE_PERCENTAGE: "Consecutive Score Percentage",
-  SCORE_PERCENTAGE_IN_TASKS_WITHIN_DAYS:
-    "Score Percentage in Tasks Within Days",
-  XP_WITHIN_TIME: "XP Within Time",
-  STREAK_DAYS: "Streak Days",
-  ATTEMPT_COUNT: "Attempt Count",
+  COMPLETE_TASKS_WITHIN_DAYS: "Finishing activities in a set time",
+  SCORE_PERCENTAGE: "Reaching a score",
+  CONSECUTIVE_SCORE_PERCENTAGE: "Reaching a score several times in a row",
+  SCORE_PERCENTAGE_IN_TASKS_WITHIN_DAYS: "Reaching a score on several activities in a set time",
+  XP_WITHIN_TIME: "Earning XP in a set time",
+  STREAK_DAYS: "Practising several days in a row",
+  ATTEMPT_COUNT: "Number of attempts",
+};
+
+const fieldLabels: Record<string, string> = {
+  minPercentage: "Lowest score (%)",
+  consecutiveTasks: "Activities in a row",
+  targetTasks: "Number of activities",
+  withinDays: "Within (days)",
+  targetXp: "XP to earn",
+  targetDays: "Days in a row",
+  targetAttempts: "Number of attempts",
 };
 
 // Get all icon names from lucide-react
@@ -62,7 +65,10 @@ const getAllIconNames = () => {
     (key) =>
       key !== "createLucideIcon" &&
       key !== "default" &&
-      typeof (Icons as any)[key] === "function",
+      /^[A-Z]/.test(key) &&
+      !key.endsWith("Icon") &&
+      !key.startsWith("Lucide") &&
+      ["function", "object"].includes(typeof (Icons as any)[key]),
   );
 };
 
@@ -157,7 +163,7 @@ export const AdminBadge = () => {
         isActive: true,
       });
 
-      toast.success("Badge created successfully!");
+      toast.success("Badge created");
 
       // Reset form
       setName("");
@@ -166,82 +172,43 @@ export const AdminBadge = () => {
       setConditionType("SCORE_PERCENTAGE");
       setConfig({ minPercentage: 80 });
     } catch (error) {
-      toast.error("Failed to create badge");
+      toast.error("Couldn't create the badge. Try again.");
     }
   };
 
   return (
-    <div>
-      <form onSubmit={handleSubmit} className="space-y-8">
-        {/* Header */}
-        <div>
-          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">Create Badge</h1>
-          <p className="text-muted-foreground mt-2">
-            Design and configure dynamic badge rules for achievements
-          </p>
-        </div>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <SectionHeading heading="Badges" subheading="Create a badge learners earn when they reach a goal" />
 
-        {/* Live Preview Card */}
-        <Card className="overflow-hidden">
-          <CardHeader className="bg-muted/50">
-            <CardTitle>Live Preview</CardTitle>
-            <CardDescription>See how your badge will look</CardDescription>
-          </CardHeader>
-          <CardContent className="pt-6">
-            <div className="flex flex-col items-center justify-center space-y-4 rounded-lg border-2 border-dashed p-8">
-              <div className="relative">
-                <div className="absolute inset-0 animate-pulse rounded-full bg-primary/20 blur-xl" />
-                <SelectedIcon
-                  size={80}
-                  className="relative text-primary"
-                  strokeWidth={1.5}
-                />
-              </div>
-              <div className="text-center space-y-2">
-                <h3 className="text-2xl font-bold">{name || "Badge Name"}</h3>
-                <p className="text-muted-foreground ">
-                  {description || "Badge description will appear here"}
-                </p>
-                <Badge variant="secondary" className="mt-2">
-                  {conditionLabels[conditionType]}
-                </Badge>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Basic Information */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Basic Information</CardTitle>
-            <CardDescription>Define the badge details</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className={adminCard}>
+          <section className="space-y-4 border-b border-shell-border p-5">
+            <h2 className={adminCardTitle}>Details</h2>
             <div className="space-y-2">
-              <Label htmlFor="name">Badge Name *</Label>
+              <Label htmlFor="name">Name</Label>
               <Input
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., XP Master, Task Champion"
+                placeholder="For example: Reading star"
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="description">Description *</Label>
+              <Label htmlFor="description">What learners do to earn it</Label>
               <Textarea
                 id="description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe what users need to do to earn this badge"
+                placeholder="For example: Score 80% or more on a reading activity"
                 rows={3}
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <Label>Icon *</Label>
+              <Label>Icon</Label>
               <Dialog open={iconPickerOpen} onOpenChange={setIconPickerOpen}>
                 <DialogTrigger
                   className="inline-flex items-center justify-start whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground w-full gap-2 h-auto py-3 px-4"
@@ -254,12 +221,12 @@ export const AdminBadge = () => {
                 </DialogTrigger>
                 <DialogContent className=" max-h-[80vh] min-w-md">
                   <DialogHeader>
-                    <DialogTitle>Choose an Icon</DialogTitle>
+                    <DialogTitle>Choose an icon</DialogTitle>
                   </DialogHeader>
 
                   <div className="space-y-4">
                     <Input
-                      placeholder="Search icons..."
+                      placeholder="Search icons"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="w-full"
@@ -293,7 +260,7 @@ export const AdminBadge = () => {
                         </div>
                         {filteredIcons.length === 0 && (
                           <div className="text-center py-8 text-muted-foreground">
-                            No icons found
+                            No icons match
                           </div>
                         )}
                       </ScrollArea>
@@ -351,30 +318,23 @@ export const AdminBadge = () => {
                 </DialogContent>
               </Dialog>
               <p className="text-xs text-muted-foreground">
-                Choose from {allIcons.length}+ icons or search for specific ones
+                {allIcons.length}+ icons to choose from.
               </p>
             </div>
-          </CardContent>
-        </Card>
+          </section>
 
-        {/* Condition Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Condition Rules</CardTitle>
-            <CardDescription>
-              Define how users can earn this badge
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          <section className="space-y-4 p-5">
+            <h2 className={adminCardTitle}>How it&apos;s earned</h2>
             <div className="space-y-2">
-              <Label>Condition Type</Label>
+              <Label>Earned for</Label>
               <Select
+                items={conditionTypes.map((type) => ({ value: type, label: conditionLabels[type] }))}
                 value={conditionType}
                 onValueChange={(value) =>
                   updateConditionType(value as BadgeConditionType)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -387,14 +347,14 @@ export const AdminBadge = () => {
               </Select>
             </div>
 
-            <div className="rounded-lg border p-4 space-y-3">
-              <Label>Configuration Parameters</Label>
+            <div className="space-y-3">
               {Object.entries(config).map(([key, value]) => (
                 <div key={key} className="space-y-1">
-                  <Label className="text-sm capitalize">
-                    {key.replace(/([A-Z])/g, " $1").trim()}
+                  <Label htmlFor={`cfg-${key}`} className="text-sm">
+                    {fieldLabels[key] ?? key}
                   </Label>
                   <Input
+                    id={`cfg-${key}`}
                     type="number"
                     min={1}
                     value={value}
@@ -404,35 +364,44 @@ export const AdminBadge = () => {
                 </div>
               ))}
             </div>
-          </CardContent>
-        </Card>
+          </section>
 
-        {/* Submit Button */}
-        <div className="flex gap-4">
-          <Button
-            type="submit"
-            disabled={createBadgeMutation.isPending}
-            className="flex-1"
-            size="lg"
-          >
-            {createBadgeMutation.isPending ? "Creating..." : "Create Badge"}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={() => {
-              setName("");
-              setDescription("");
-              setIconName("Trophy");
-              setConditionType("SCORE_PERCENTAGE");
-              setConfig({ minPercentage: 80 });
-            }}
-          >
-            Reset
-          </Button>
+          <div className="flex justify-end gap-2 border-t border-shell-border px-5 py-3">
+            <button
+              type="button"
+              className={adminBtnSecondary}
+              onClick={() => {
+                setName("");
+                setDescription("");
+                setIconName("Trophy");
+                setConditionType("SCORE_PERCENTAGE");
+                setConfig({ minPercentage: 80 });
+              }}
+            >
+              Clear form
+            </button>
+            <button type="submit" disabled={createBadgeMutation.isPending} className={adminBtnPrimary}>
+              {createBadgeMutation.isPending ? "Creating…" : "Create badge"}
+            </button>
+          </div>
         </div>
-      </form>
-    </div>
+
+        <aside className={`${adminCard} lg:sticky lg:top-20`} aria-label="Badge preview">
+          <div className={adminCardHeader}>
+            <h2 className={adminCardTitle}>Preview</h2>
+          </div>
+          <div className="flex flex-col items-center px-5 py-8 text-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-shell-accent text-primary">
+              <SelectedIcon size={32} strokeWidth={1.5} />
+            </span>
+            <p className="mt-4 text-[0.9375rem] font-medium text-shell-ink">{name || "Badge name"}</p>
+            <p className="mt-1 text-sm text-shell-muted">{description || "What learners do to earn it"}</p>
+            <span className="mt-3 inline-flex h-6 items-center rounded-md border border-shell-border px-2 text-xs font-medium text-shell-secondary">
+              {conditionLabels[conditionType]}
+            </span>
+          </div>
+        </aside>
+      </div>
+    </form>
   );
 };

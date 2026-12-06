@@ -1,30 +1,30 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { adminTooltip, CHART_BLUE } from "../ui";
+
+const Row = ({ color, name, value }: { color: string; name: string; value: number }) => (
+  <div className="flex items-center gap-2">
+    <span className="h-2 w-2 rounded-full" style={{ background: color }} />
+    <span>{name}</span>
+    <span className="ml-auto pl-3 font-medium text-shell-ink tabular-nums">{value?.toLocaleString()}</span>
+  </div>
+);
+
 export const EngagementTooltip = ({ active, payload, label }: any) => {
-  if (!active || !payload?.length) return null
+  if (!active || !payload?.length) return null;
   return (
-    <div className="bg-white border border-gray-100 shadow-lg rounded-xl px-4 py-3 text-xs">
-      <p className="font-semibold text-gray-700 mb-1.5">{label}</p>
-      {payload.map((p: any) => (
-        <div key={p.name} className="flex items-center gap-2 mb-0.5">
-          <span className="w-2 h-2 rounded-full inline-block" style={{ background: p.color }} />
-          <span className="text-gray-500">{p.name}:</span>
-          <span className="font-semibold text-gray-700">{p.value.toLocaleString()}</span>
-        </div>
-      ))}
+    <div className={adminTooltip}>
+      <p className="mb-1 font-medium text-shell-ink">{label}</p>
+      {payload.map((p: any) => <Row key={p.name} color={p.color} name={p.name} value={p.value} />)}
     </div>
-  )
-}
+  );
+};
 
 export const TasksTooltip = ({ active, payload, label }: any) => {
-  if (!active || !payload?.length) return null
+  if (!active || !payload?.length) return null;
   return (
-    <div className="bg-white border border-gray-100 shadow-lg rounded-xl px-4 py-3 text-xs">
-      <p className="font-semibold text-gray-700 mb-1">{label}</p>
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full inline-block bg-indigo-500" />
-        <span className="text-gray-500">Completions:</span>
-        <span className="font-semibold text-gray-700">{payload[0]?.value?.toLocaleString()}</span>
-      </div>
+    <div className={adminTooltip}>
+      <p className="mb-1 font-medium text-shell-ink">{label}</p>
+      <Row color={CHART_BLUE} name="Attempts" value={payload[0]?.value} />
     </div>
-  )
-}
+  );
+};

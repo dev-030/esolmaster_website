@@ -83,7 +83,7 @@ export const TeacherDashboard: React.FC<{ data: TeacherData }> = ({ data }) => {
             </AvatarFallback>
           </Avatar>
           <div>
-            <h1 className="text-2xl font-bold">{profileCard.name}</h1>
+            <h1 className="text-2xl font-medium">{profileCard.name}</h1>
             <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
               <Badge variant="secondary" className="gap-1">
                 <GraduationCap className="h-3 w-3" />
@@ -110,7 +110,7 @@ export const TeacherDashboard: React.FC<{ data: TeacherData }> = ({ data }) => {
         <div className="flex gap-2">
           <Button size="sm">
             <FileText className="mr-2 h-4 w-4" />
-            Create Task
+            Build an activity
           </Button>
         </div>
       </div>
@@ -121,7 +121,7 @@ export const TeacherDashboard: React.FC<{ data: TeacherData }> = ({ data }) => {
           <Card key={idx}>
             <CardContent className="p-4">
               <div className="text-sm font-medium text-muted-foreground">{stat.label}</div>
-              <div className="text-2xl font-bold">{stat.value}</div>
+              <div className="text-2xl font-medium">{stat.value}</div>
             </CardContent>
           </Card>
         ))}
@@ -129,8 +129,8 @@ export const TeacherDashboard: React.FC<{ data: TeacherData }> = ({ data }) => {
 
       <Tabs defaultValue="overview" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="overview">Class Overview</TabsTrigger>
-          <TabsTrigger value="tasks">Tasks Created</TabsTrigger>
+          <TabsTrigger value="overview">Classes</TabsTrigger>
+          <TabsTrigger value="tasks">Activities created</TabsTrigger>
           <TabsTrigger value="classes">Classes</TabsTrigger>
         </TabsList>
 
@@ -167,7 +167,7 @@ export const TeacherDashboard: React.FC<{ data: TeacherData }> = ({ data }) => {
 
           <Card>
             <CardHeader>
-              <CardTitle>Task Creation Statistics</CardTitle>
+              <CardTitle>Activities created and attempts</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[300px]">
@@ -239,7 +239,7 @@ export const TeacherDashboard: React.FC<{ data: TeacherData }> = ({ data }) => {
                   <Card key={classItem.id} className="overflow-hidden">
                     <div className="h-2" style={{ backgroundColor: classItem.color }} />
                     <CardContent className="p-4">
-                      <h3 className="font-semibold">{classItem.name}</h3>
+                      <h3 className="font-medium">{classItem.name}</h3>
                       <p className="text-sm text-muted-foreground">{classItem.subject}</p>
                       <div className="mt-3 flex justify-between text-sm">
                         <span className="flex items-center gap-1">

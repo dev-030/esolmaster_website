@@ -424,3 +424,26 @@ html:has(.lp-page) { scroll-behavior: smooth; scroll-padding-top: 5rem; interpol
     @apply font-sans;
   }
 }
+
+/* Admin type scale (Supabase dashboard style): 14px reading text, 13px secondary text, 12px for the smallest
+   labels and chips, nothing below 12px. Scoped to admin pages (MainContent adds .admin-type, never on the frozen
+   activity screens), so the learner and teacher screens keep their sizes. */
+.admin-type .text-\[10px\],
+.admin-type .text-\[11px\],
+.admin-type .text-overline {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.admin-type .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.admin-type .text-page {
+  font-size: 1.375rem;
+  line-height: 1.875rem;
+}
+.admin-type .text-\[2rem\],
+.admin-type .text-\[28px\] {
+  font-size: 1.75rem;
+}
+

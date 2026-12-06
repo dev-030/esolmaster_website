@@ -144,7 +144,7 @@ export const PackageDialog = ({
       case "BASIC":
         return <Star className="w-5 h-5 text-blue-600" />;
       default:
-        return <Shield className="w-5 h-5 text-slate-600" />;
+        return <Shield className="w-5 h-5 text-shell-secondary" />;
     }
   };
 
@@ -164,7 +164,7 @@ export const PackageDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-lg w-full p-6 sm:p-7 rounded-[24px] border border-slate-200/80 bg-white shadow-xl max-h-[92vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-lg w-full p-6 sm:p-7 rounded-[24px] border border-shell-border bg-shell-surface max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-3">
@@ -173,23 +173,23 @@ export const PackageDialog = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <DialogTitle className="text-lg font-bold text-slate-900 tracking-tight">
+                <DialogTitle className="text-lg font-medium text-shell-ink tracking-tight">
                   {isNew ? "Create New Package" : `Edit ${pkg?.name || "Package"}`}
                 </DialogTitle>
                 <span
                   className={cn(
-                    "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border",
+                    "text-xs font-medium  px-2 py-0.5 rounded-full border",
                     form.type === "PRO"
-                      ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                      ? "bg-blue-50 text-blue-700 border-blue-200"
                       : form.type === "BASIC"
                       ? "bg-blue-50 text-blue-700 border-blue-200"
-                      : "bg-slate-100 text-slate-700 border-slate-200"
+                      : "bg-shell-subtle text-shell-secondary border-shell-border"
                   )}
                 >
                   {form.type}
                 </span>
               </div>
-              <DialogDescription className="text-xs text-slate-500 mt-0.5">
+              <DialogDescription className="text-xs text-shell-muted mt-0.5">
                 {isNew
                   ? "Define subscription limits, pricing, and sync automatically with Stripe."
                   : `Configure limits and details for the ${pkg?.name} plan.`}
@@ -202,45 +202,45 @@ export const PackageDialog = ({
         <div className="space-y-4 py-3">
           {/* Plan Name */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-slate-700">Plan Name</Label>
+            <Label className="text-xs font-medium text-shell-secondary">Plan Name</Label>
             <Input
               value={form.name}
               onChange={(e) => setField("name", e.target.value)}
               placeholder="e.g. Pro Plan"
-              className="h-10 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+              className="h-10 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
             />
           </div>
 
           {/* Description */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-slate-700">Description</Label>
+            <Label className="text-xs font-medium text-shell-secondary">Description</Label>
             <Input
               value={form.description}
               onChange={(e) => setField("description", e.target.value)}
               placeholder="Shown on the Stripe product and package cards (optional)"
-              className="h-10 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+              className="h-10 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
             />
           </div>
 
           {/* Pricing Section */}
           {isFree ? (
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 flex items-center justify-between">
+            <div className="rounded-xl border border-shell-border bg-shell-subtle p-3.5 flex items-center justify-between">
               <div className="space-y-0.5">
-                <p className="text-xs font-semibold text-slate-800">Free Baseline Tier</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs font-medium text-shell-ink">Free Baseline Tier</p>
+                <p className="text-xs text-shell-muted">
                   Assigned to all teachers automatically with $0 billing.
                 </p>
               </div>
-              <span className="text-xs font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
+              <span className="text-xs font-medium text-shell-secondary bg-shell-surface border border-shell-border px-2.5 py-1 rounded-lg">
                 $0.00 / Always Free
               </span>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-slate-700">Monthly Price ($)</Label>
+                <Label className="text-xs font-medium text-shell-secondary">Monthly Price ($)</Label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-shell-muted">
                     $
                   </span>
                   <Input
@@ -250,22 +250,22 @@ export const PackageDialog = ({
                     value={form.monthlyPrice}
                     onChange={(e) => setField("monthlyPrice", e.target.value)}
                     placeholder="9.99"
-                    className="h-10 pl-7 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                    className="h-10 pl-7 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-semibold text-slate-700">Annual Price ($)</Label>
+                  <Label className="text-xs font-medium text-shell-secondary">Annual Price ($)</Label>
                   {annualDiscountPct !== null && annualDiscountPct > 0 && (
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-1.5 py-0.5 rounded-full transition-all">
+                    <span className="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-1.5 py-0.5 rounded-full transition-all">
                       Save {annualDiscountPct}%
                     </span>
                   )}
                 </div>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-shell-muted">
                     $
                   </span>
                   <Input
@@ -275,7 +275,7 @@ export const PackageDialog = ({
                     value={form.annualPrice}
                     onChange={(e) => setField("annualPrice", e.target.value)}
                     placeholder="99.99"
-                    className="h-10 pl-7 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                    className="h-10 pl-7 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
                   />
                 </div>
               </div>
@@ -285,33 +285,33 @@ export const PackageDialog = ({
           {/* Quotas & Capacity */}
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700">Max Classes</Label>
+              <Label className="text-xs font-medium text-shell-secondary">Max Classes</Label>
               <Input
                 type="number"
                 min="0"
                 value={form.maxClasses}
                 onChange={(e) => setField("maxClasses", e.target.value)}
-                className="h-10 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                className="h-10 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700">Students / Class</Label>
+              <Label className="text-xs font-medium text-shell-secondary">Students / Class</Label>
               <Input
                 type="number"
                 min="0"
                 value={form.maxStudentsPerClass}
                 onChange={(e) => setField("maxStudentsPerClass", e.target.value)}
-                className="h-10 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                className="h-10 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700">Activities / Class</Label>
+              <Label className="text-xs font-medium text-shell-secondary">Activities / Class</Label>
               <Input
                 type="number"
                 min="0"
                 value={form.maxScheduledTasksInClass}
                 onChange={(e) => setField("maxScheduledTasksInClass", e.target.value)}
-                className="h-10 text-xs sm:text-sm font-medium rounded-xl border-slate-200/80 bg-white shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                className="h-10 text-xs sm:text-sm font-medium rounded-xl border-shell-border bg-shell-surface shadow-none focus-visible:ring-2 focus-visible:ring-primary/20"
               />
             </div>
           </div>
@@ -320,14 +320,14 @@ export const PackageDialog = ({
         </div>
 
         {/* Footer */}
-        <DialogFooter className="gap-2 pt-2 border-t border-slate-100">
+        <DialogFooter className="gap-2 pt-2 border-t border-shell-border">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
             disabled={isPending}
-            className="h-9 px-4 rounded-xl border-slate-200 text-xs font-semibold text-slate-600 shadow-none hover:bg-slate-50 cursor-pointer"
+            className="h-9 px-4 rounded-xl border-shell-border text-xs font-medium text-shell-secondary shadow-none hover:bg-shell-subtle cursor-pointer"
           >
             Cancel
           </Button>
@@ -336,7 +336,7 @@ export const PackageDialog = ({
             size="sm"
             onClick={handleSave}
             disabled={isPending}
-            className="h-9 px-5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-hover text-white shadow-none gap-2 cursor-pointer"
+            className="h-9 px-5 rounded-xl text-xs font-medium bg-primary hover:bg-primary-hover text-white shadow-none gap-2 cursor-pointer"
             style={{ boxShadow: "none" }}
           >
             {isPending ? (

@@ -2,7 +2,6 @@
 
 import {
   Bell,
-  ChevronDown,
   UserRound,
   LogOut,
   Trophy,
@@ -10,11 +9,11 @@ import {
   Clock,
   CreditCard,
   AlertCircle,
-  Loader2,
   Moon,
   Sun,
   Zap,
-} from "lucide-react";
+} from "@/webcomponents/ui/icons";
+import { Loader2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { MobileMenuButton } from "./Sidebaar";
 import {
@@ -67,8 +66,8 @@ const NotificationDropdown = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Notifications" className="relative flex h-9 w-9 items-center justify-center rounded-lg text-shell-secondary outline-none transition-colors hover:bg-shell-subtle hover:text-shell-ink focus-visible:ring-2 focus-visible:ring-primary/40">
-        <Bell strokeWidth={1.75} className="h-[18px] w-[18px]" />
+      <DropdownMenuTrigger aria-label="Notifications" className="relative flex h-8 w-8 items-center justify-center rounded-md text-shell-muted outline-none transition-colors hover:bg-shell-subtle hover:text-shell-ink focus-visible:ring-2 focus-visible:ring-primary/40">
+        <Bell strokeWidth={1.5} className="h-[18px] w-[18px]" />
         {unreadCount > 0 && (
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-shell-surface" />
         )}
@@ -161,11 +160,11 @@ const ThemeToggle = () => {
       aria-label="Switch between light and dark mode"
       title="Light / dark mode"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="flex h-9 w-9 items-center justify-center rounded-lg text-shell-secondary transition-colors hover:bg-shell-subtle hover:text-shell-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      className="flex h-8 w-8 items-center justify-center rounded-md text-shell-muted transition-colors hover:bg-shell-subtle hover:text-shell-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
     >
       {/* CSS picks the icon, so server and client render the same markup. */}
-      <Moon strokeWidth={1.75} className="h-[18px] w-[18px] dark:hidden" />
-      <Sun strokeWidth={1.75} className="hidden h-[18px] w-[18px] dark:block" />
+      <Moon strokeWidth={1.5} className="h-[18px] w-[18px] dark:hidden" />
+      <Sun strokeWidth={1.5} className="hidden h-[18px] w-[18px] dark:block" />
     </button>
   );
 };
@@ -189,7 +188,7 @@ export const Navbar = () => {
   const fullName = `${myProfile?.firstName ?? ""} ${myProfile?.lastName ?? ""}`.trim();
 
   return (
-    <header className="font-display sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b lg:h-[72px] border-shell-border bg-shell-surface/90 px-4 backdrop-blur sm:px-6 lg:px-8">
+    <header className="font-display sticky top-0 z-20 flex h-12 shrink-0 items-center gap-3 border-b border-shell-border bg-shell-surface/90 px-4 backdrop-blur sm:px-6 lg:px-8">
       <MobileMenuButton />
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
@@ -203,20 +202,18 @@ export const Navbar = () => {
         <ThemeToggle />
         <NotificationDropdown />
 
-        <span aria-hidden="true" className="mx-1.5 h-6 w-px bg-shell-border" />
+        <span aria-hidden="true" className="mx-1 h-5 w-px bg-shell-border" />
 
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-1.5 outline-none transition-colors hover:bg-shell-subtle focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer">
+          <DropdownMenuTrigger
+            aria-label={`Account menu for ${fullName || "you"}`}
+            className="flex cursor-pointer items-center rounded-full outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
             <Avatar className="h-8 w-8 rounded-full">
               <AvatarFallback className="bg-primary text-xs font-semibold text-white">
                 {userInitials}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden text-left sm:block">
-              <span className="block max-w-[140px] truncate text-sm font-semibold leading-tight text-shell-ink">{fullName || "Account"}</span>
-              <span className="block text-xs capitalize leading-tight text-shell-muted">{role}</span>
-            </span>
-            <ChevronDown className="h-3.5 w-3.5 text-shell-muted" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56 rounded-xl border border-shell-border bg-shell-surface p-1.5 shadow-lg">
             <div className="mb-1 border-b border-shell-border px-2.5 py-2">
