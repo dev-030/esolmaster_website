@@ -42,7 +42,7 @@ export const AdminBillingManager = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900 tracking-tight">Package Management</h1>
+          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">Package Management</h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Manage subscription packages, pricing plans &amp; subscribers
           </p>

@@ -97,7 +97,7 @@ export default function KokoroVoiceTest() {
     <main className="mx-auto w-full max-w-5xl space-y-7 p-5 sm:p-8">
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Audio sample</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Voice test</h1>
+        <h1 className="mt-2 text-page font-medium tracking-[-0.02em] text-shell-ink">Voice test</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
           Type a script, choose a British voice, and generate a sample to hear how it sounds. This is a voice test, not a mock-test builder.
         </p>

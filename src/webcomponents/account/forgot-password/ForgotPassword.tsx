@@ -206,7 +206,7 @@ export const ForgotPassword = () => {
             <div className="flex items-center justify-between pt-1 text-sm">
               <button
                 type="button"
-                className="cursor-pointer rounded-sm text-ink/75 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                className="lp-line cursor-pointer rounded-sm text-ink/75 hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
                 onClick={() => setStep("email")}
               >
                 Change email

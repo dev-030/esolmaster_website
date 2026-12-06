@@ -44,8 +44,10 @@ const StatCard = ({ stat }: { stat: Stat }) => {
   return (
     <div className="rounded-xl border border-shell-border bg-shell-surface p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-ui font-medium text-shell-secondary">{stat.label}</p>
-        <Icon strokeWidth={1.75} aria-hidden="true" className="h-[18px] w-[18px] text-shell-muted" />
+        <p className="text-sm font-medium text-shell-secondary">{stat.label}</p>
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-shell-subtle text-shell-muted">
+          <Icon strokeWidth={1.75} aria-hidden="true" className="h-[18px] w-[18px]" />
+        </span>
       </div>
       <p className="mt-3 text-[2rem] font-semibold leading-none tracking-[-0.02em] text-shell-ink tabular-nums">
         {stat.value.toLocaleString("en-GB")}
@@ -108,8 +110,8 @@ export const AdminDashboard = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-page font-semibold tracking-[-0.01em] text-shell-ink">Dashboard</h1>
-          <p className="mt-0.5 text-ui text-shell-secondary">
+          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">Dashboard</h1>
+          <p className="mt-0.5 text-sm text-shell-secondary">
             {today}
             {summary && <span>. {summary}</span>}
           </p>
@@ -156,7 +158,7 @@ export const AdminDashboard = () => {
           <RecentActivityPanel activities={data?.recentActivities || []} isLoading={isLoading && !data} />
         </div>
         <nav aria-labelledby="shortcuts-heading" className="flex flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
-          <h2 id="shortcuts-heading" className="border-b border-shell-border px-5 py-4 text-sm font-semibold text-shell-ink">Shortcuts</h2>
+          <h2 id="shortcuts-heading" className="border-b border-shell-border px-5 py-4 text-[0.9375rem] font-semibold text-shell-ink">Shortcuts</h2>
           <ul className="px-2 py-2">
             {SHORTCUTS.map(({ label, hint, href, icon: Icon }) => (
               <li key={href}>
@@ -168,7 +170,7 @@ export const AdminDashboard = () => {
                     <Icon strokeWidth={1.75} className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-ui font-semibold text-shell-ink">{label}</span>
+                    <span className="block text-sm font-semibold text-shell-ink">{label}</span>
                     <span className="block truncate text-xs text-shell-muted">{hint}</span>
                   </span>
                   <ChevronRight strokeWidth={1.75} className="h-4 w-4 shrink-0 text-shell-muted transition-transform group-hover:translate-x-0.5" />

@@ -14,17 +14,14 @@ import {
   GraduationCap,
   BookOpen,
   User,
-  AtSign,
   Mail,
   Lock,
   Eye,
   EyeOff,
   School,
   Loader2,
-  Check,
-  X,
 } from "lucide-react";
-import { useCheckUsernameQuery, useSignUpMutation } from "@/api/auth";
+import { useSignUpMutation } from "@/api/auth";
 import Link from "next/link";
 import { AuthDivider, AuthShell, GoogleIcon, authEye, authError, authIcon, authInput, authLabel, authLink, authPrimary, authSecondary } from "../AuthShell";
 
@@ -43,11 +40,6 @@ const baseSchema = z.object({
 
 const studentSchema = baseSchema.extend({
   role: z.literal("student"),
-  username: z
-    .string()
-    .trim()
-    .min(3, "Username must be at least 3 characters")
-    .regex(/^\w+$/, "Username can only contain letters, numbers, and underscores"),
 });
 
 const teacherSchema = baseSchema.extend({
@@ -77,12 +69,8 @@ export const SignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordValue, setPasswordValue] = useState("");
-  const [usernameStatus, setUsernameStatus] = useState<
-    "idle" | "checking" | "available" | "taken"
-  >("idle");
 
   const { mutateAsync: signUp, isPending: isSigningUp } = useSignUpMutation();
-  const { mutateAsync: checkUsername } = useCheckUsernameQuery();
 
   // Pick initial role from localStorage or query if set
   useEffect(() => {
@@ -131,38 +119,8 @@ export const SignUp = () => {
   }, [role, setValue]);
 
   const agreed = watch("agreed" as any);
-  const watchedUsername = watch("username" as any);
-
-  // Debounced username availability check for students
-  useEffect(() => {
-    if (role !== "student" || !watchedUsername || watchedUsername.length < 3) {
-      setUsernameStatus("idle");
-      return;
-    }
-
-    const timer = setTimeout(async () => {
-      try {
-        setUsernameStatus("checking");
-        const res = await checkUsername(watchedUsername);
-        if (res?.available) {
-          setUsernameStatus("available");
-        } else {
-          setUsernameStatus("taken");
-        }
-      } catch {
-        setUsernameStatus("idle");
-      }
-    }, 450);
-
-    return () => clearTimeout(timer);
-  }, [watchedUsername, role, checkUsername]);
 
   const onSubmit = async (data: FormValues) => {
-    if (role === "student" && usernameStatus === "taken") {
-      toast.error("The chosen username is already taken. Please pick another.");
-      return;
-    }
-
     const { confirmPassword, agreed: _agreed, ...payload } = data as any;
 
     try {
@@ -200,7 +158,7 @@ export const SignUp = () => {
             type="button"
             onClick={() => handleRoleChange("student")}
             aria-pressed={!isTeacher}
-            className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-[0.9375rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+            className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
               !isTeacher ? "bg-white text-ink shadow-[0_1px_2px_rgba(22,35,63,0.12)]" : "text-ink/70 hover:text-ink"
             }`}
           >
@@ -213,7 +171,7 @@ export const SignUp = () => {
             type="button"
             onClick={() => handleRoleChange("teacher")}
             aria-pressed={isTeacher}
-            className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-[0.9375rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+            className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
               isTeacher ? "bg-white text-ink shadow-[0_1px_2px_rgba(22,35,63,0.12)]" : "text-ink/70 hover:text-ink"
             }`}
           >
@@ -262,44 +220,6 @@ export const SignUp = () => {
               )}
             </div>
           </div>
-
-          {/* Student-specific: Username */}
-          {!isTeacher && (
-            <div className="space-y-2">
-              <label htmlFor="su-username" className={authLabel}>Username</label>
-              <div className="group relative">
-                <AtSign className={authIcon} aria-hidden="true" />
-                <Input
-                  id="su-username"
-                  placeholder="amina_h"
-                  className={`pl-10 pr-28 ${authInput}`}
-                  {...register("username" as any)}
-                />
-                <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                  {usernameStatus === "checking" && (
-                    <span className="flex items-center gap-1 text-xs text-ink/60">
-                      <Loader2 className="w-3 h-3 animate-spin" /> Checking…
-                    </span>
-                  )}
-                  {usernameStatus === "available" && (
-                    <span className="flex items-center gap-1 text-xs font-medium text-[#047857] bg-[#d5f2e3] px-2 py-0.5 rounded-md">
-                      <Check className="w-3 h-3" /> Available
-                    </span>
-                  )}
-                  {usernameStatus === "taken" && (
-                    <span className="flex items-center gap-1 text-xs font-medium text-[#b42318] bg-[#fde4e1] px-2 py-0.5 rounded-md">
-                      <X className="w-3 h-3" /> Taken
-                    </span>
-                  )}
-                </div>
-              </div>
-              {(errors as any).username && (
-                <p className={authError}>
-                  {(errors as any).username.message}
-                </p>
-              )}
-            </div>
-          )}
 
           {/* Teacher-specific: Subject & Institution */}
           {isTeacher && (
@@ -461,7 +381,7 @@ export const SignUp = () => {
               />
               <label
                 htmlFor="agreed"
-                className="cursor-pointer select-none text-sm leading-snug text-ink/80"
+                className="cursor-pointer select-none text-[0.8125rem] leading-snug text-ink/80"
               >
                 I agree to the{" "}
                 <span className="font-medium text-ink">

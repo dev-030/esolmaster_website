@@ -175,7 +175,7 @@ export const AdminBadge = () => {
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Create Badge</h1>
+          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">Create Badge</h1>
           <p className="text-muted-foreground mt-2">
             Design and configure dynamic badge rules for achievements
           </p>

@@ -52,10 +52,10 @@ export const Login = () => {
     <AuthShell
       kind="login"
       title="Welcome back"
-      intro="Sign in to carry on with your practice, or to see your class."
+      intro="Sign in to carry on with your practice."
       footer={<>New to ESOL Master? <Link href="/signup" className={authLink}>Create an account</Link></>}
     >
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="login-email" className={authLabel}>Email</label>
             <div className="group relative">
@@ -76,7 +76,7 @@ export const Login = () => {
           <div className="space-y-2">
             <div className="flex items-baseline justify-between">
               <label htmlFor="login-password" className={authLabel}>Password</label>
-              <Link href="/forgot-password" className={`text-sm ${authLink}`}>Forgot password?</Link>
+              <Link href="/forgot-password" className={`text-[0.8125rem] ${authLink}`}>Forgot password?</Link>
             </div>
             <div className="group relative">
               <Lock className={authIcon} aria-hidden="true" />
@@ -103,7 +103,7 @@ export const Login = () => {
 
           <div className="flex items-center gap-2.5">
             <Checkbox id="remember" className="rounded border-ink/30 data-[state=checked]:border-primary data-[state=checked]:bg-primary" />
-            <label htmlFor="remember" className="cursor-pointer select-none text-sm text-ink/80">Keep me signed in</label>
+            <label htmlFor="remember" className="cursor-pointer select-none text-[0.8125rem] text-ink/80">Keep me signed in</label>
           </div>
 
           <button type="submit" disabled={isPending} className={authPrimary}>

@@ -2284,7 +2284,7 @@ export default function MockTestBuilder() {
       {listPreview && testPreview(listPreview, () => setListPreview(null))}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-page font-semibold tracking-[-0.01em] text-shell-ink">Mock tests</h1>
+          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">Mock tests</h1>
           <p className="mt-0.5 max-w-2xl text-ui text-shell-secondary">
             Build exam-style mocks with their questions, recordings and timings, then preview them as a learner before publishing.
           </p>

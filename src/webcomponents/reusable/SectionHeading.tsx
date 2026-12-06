@@ -18,11 +18,11 @@ export const SectionHeading = ({
 }) => (
   <div className={cn("flex items-start justify-between", className)}>
     <div>
-      <h1 className={cn("text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight", headingClassName)}>
+      <h1 className={cn("text-page font-medium tracking-[-0.02em] text-shell-ink", headingClassName)}>
         {heading}
       </h1>
       {subheading && (
-        <p className={cn("text-xs sm:text-[13px] text-slate-500 mt-1 font-normal", subheadingClassName)}>
+        <p className={cn("mt-1 text-sm font-normal text-shell-secondary", subheadingClassName)}>
           {subheading}
         </p>
       )}

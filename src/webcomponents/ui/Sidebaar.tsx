@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRole } from "@/provider/RoleProvider";
+import { Logo } from "@/webcomponents/landing/Logo";
 import { useTeacherSubscription } from "@/provider/SubscriptionProvider";
 import { useGetMyProfileQuery, useSignOutMutation } from "@/api/auth";
 import { toast } from "sonner";
@@ -121,8 +122,8 @@ const NavLink = ({
     onClick={onNavigate}
     aria-current={active ? "page" : undefined}
     className={cn(
-      "group relative flex h-9 items-center gap-3 rounded-lg px-3 text-ui font-medium transition-colors",
-      active ? "bg-shell-accent text-primary" : "text-shell-secondary hover:bg-shell-subtle hover:text-shell-ink"
+      "group relative flex h-11 items-center gap-3 rounded-lg px-3 text-[0.9375rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+      active ? "bg-shell-accent text-primary-hover dark:text-blue-300" : "text-shell-secondary hover:bg-shell-subtle hover:text-shell-ink"
     )}
   >
     {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-primary" />}
@@ -130,7 +131,7 @@ const NavLink = ({
       strokeWidth={1.75}
       className={cn(
         "h-[18px] w-[18px] shrink-0 transition-colors",
-        active ? "text-primary" : "text-shell-muted group-hover:text-shell-ink"
+        active ? "text-primary-hover dark:text-blue-300" : "text-shell-secondary group-hover:text-shell-ink"
       )}
     />
     <span className="truncate">{label}</span>
@@ -216,13 +217,15 @@ const SidebarContent = ({ onNavigate, onClose }: { onNavigate: () => void; onClo
   };
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-shell-border px-5">
-        <Link href="/dashboard" onClick={onNavigate} className="flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="ESOL Master" className="h-7 w-auto object-contain dark:hidden" />
-          {/* Dark mode: same logo with the navy text turned white (public/logo-dark.png), so the blue stays. */}
-          <img src="/logo-dark.png" alt="ESOL Master" className="hidden h-7 w-auto object-contain dark:block" />
+    <div className="flex h-full flex-col font-display">
+      <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-shell-border px-3 lg:h-[72px]">
+        <Link
+          href="/dashboard"
+          onClick={onNavigate}
+          aria-label="ESOL Master dashboard"
+          className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <Logo />
         </Link>
         {onClose ? (
           <button
@@ -309,7 +312,7 @@ export const Sidebar = () => {
 
   return (
     <>
-      <aside className="sticky left-0 top-0 z-30 hidden h-screen w-[248px] shrink-0 select-none border-r border-shell-border bg-shell-surface lg:block">
+      <aside className="sticky left-0 top-0 z-30 hidden h-screen w-[256px] shrink-0 select-none border-r border-shell-border bg-shell-surface lg:block">
         <SidebarContent onNavigate={() => {}} />
       </aside>
 

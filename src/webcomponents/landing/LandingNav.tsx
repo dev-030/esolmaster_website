@@ -27,14 +27,14 @@ export const LandingNav = () => {
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className={`lp-line mx-3 py-2 text-[0.9375rem] font-medium text-ink ${focus}`}>
+            <a key={link.href} href={link.href} className={`lp-line mx-3 py-2 text-sm font-medium text-ink ${focus}`}>
               {link.label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-4 justify-self-end">
-          <Link href="/login" className={`lp-line hidden py-2 text-[0.9375rem] font-medium text-ink sm:inline-block ${focus}`}>Log in</Link>
-          <div className="hidden lg:block"><Link href="/signup" className={`${primaryButton} !text-[0.9375rem]`}>Start practising free</Link></div>
+          <Link href="/login" className={`lp-line hidden py-2 text-sm font-medium text-ink sm:inline-block ${focus}`}>Log in</Link>
+          <div className="hidden lg:block"><Link href="/signup" className={`${primaryButton} !text-sm`}>Start practising free</Link></div>
           <button
             type="button"
             aria-expanded={open}

@@ -35,7 +35,7 @@ export const MockTestsPanel = () => {
     <section aria-labelledby="mocks-heading" className="flex h-full flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
       <div className="flex items-center gap-2.5 border-b border-shell-border px-5 py-4">
         <ClipboardCheck strokeWidth={1.75} className="h-[18px] w-[18px] text-shell-muted" />
-        <h2 id="mocks-heading" className="text-sm font-semibold text-shell-ink">Mock tests</h2>
+        <h2 id="mocks-heading" className="text-[0.9375rem] font-semibold text-shell-ink">Mock tests</h2>
         {!isLoading && (
           <span className="ml-auto text-xs text-shell-muted">
             {published} published, {drafts} {drafts === 1 ? "draft" : "drafts"}

@@ -21,10 +21,19 @@ const ruled = "bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const facts = [
-  { big: "Entry 1 to Level 2", small: "All five ESOL levels", icon: GraduationCap, tone: "bg-write/10 text-write" },
-  { big: "All four skills", small: "Listening, reading, writing and speaking", icon: Layers, tone: "bg-listen/10 text-listen" },
-  { big: "Marked for you", small: "Results when you finish", icon: CheckCheck, tone: "bg-read/10 text-read" },
-  { big: "Free for classwork", small: "Work your teacher sets costs nothing", icon: Users, tone: "bg-speak/10 text-speak" },
+  { big: "Entry 1 to Level 2.", small: "All five ESOL levels.", icon: GraduationCap, tone: "text-write" },
+  { big: "All four skills.", small: "Listening, reading, writing and speaking.", icon: Layers, tone: "text-listen" },
+  { big: "Marked for you.", small: "See your results when you finish.", icon: CheckCheck, tone: "text-read" },
+  { big: "Free for classwork.", small: "Paid plans only add premium activities.", icon: Users, tone: "text-speak" },
+];
+
+// Dividers per position. Phone: one column, a line above each but the first. Tablet: two columns, so the
+// right-hand cells get a line on their left and the second row a line on top. Desktop: four columns, a line left of all but the first.
+const FACT_CELL = [
+  "",
+  "border-t sm:border-t-0 sm:border-l sm:pl-6",
+  "border-t sm:pl-0 lg:border-t-0 lg:border-l lg:pl-6",
+  "border-t sm:border-l sm:pl-6 lg:border-t-0",
 ];
 
 const topics = [
@@ -111,18 +120,20 @@ const SkillCard = ({ icon: Icon, name, tone, tint, text, children }: { icon: typ
       </span>
       <h3 className={h3}>{name}</h3>
     </div>
-    <p className="mt-3 text-body text-ink/80">{text}</p>
+    <p className="mt-2 text-body text-ink/70">{text}</p>
     <div className="mt-6 flex-1 rounded-xl border border-ink/10 bg-white p-5 shadow-[0_12px_28px_-24px_rgba(22,35,63,0.5)]">{children}</div>
   </article>
 );
 
 // A How-it-works step: the number in the margin colour, then a small picture of what you will see.
 const Step = ({ n, title, text, children }: { n: number; title: string; text: string; children: ReactNode }) => (
-  <div className="border-t-2 border-ink pt-6 sm:grid sm:grid-cols-2 sm:items-end sm:gap-x-8 lg:flex lg:flex-col lg:items-stretch">
+  <div className="border-t border-rule pt-6 sm:grid sm:grid-cols-2 sm:items-end sm:gap-x-8 lg:flex lg:flex-col lg:items-stretch">
     <div>
-      <span aria-hidden="true" className="font-hand text-5xl leading-none text-margin-red">{n}.</span>
-      <h3 className={`mt-3 ${h3}`}>{title}</h3>
-      <p className="mt-2 text-body text-ink/80">{text}</p>
+      <span aria-hidden="true" className="lp-write inline-block font-hand text-[2.5rem] leading-none text-margin-red" style={delay((n - 1) * 250)}>{n}.</span>
+      <div className="mt-3 max-w-sm text-[0.9375rem] leading-[1.6]">
+        <h3 className="inline font-medium text-ink">{title}.</h3>{" "}
+        <p className="inline text-ink/70">{text}</p>
+      </div>
     </div>
     <div aria-hidden="true" className="mt-6 sm:mt-0 lg:mt-auto lg:pt-6">
       <div className="rounded-xl border border-rule bg-paper p-4">{children}</div>
@@ -142,17 +153,16 @@ export default function Home() {
         <GapFillHero />
 
         {/* What it is, in four plain facts */}
-        <section aria-label="At a glance" className={`border-b border-rule py-8 ${gutter}`}>
-          <dl className={`${wrap} grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4`}>
-            {facts.map((fact) => (
-              <div key={fact.big} className="flex gap-4">
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${fact.tone}`}>
-                  <fact.icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <dt className="font-display text-lg font-medium leading-snug">{fact.big}</dt>
-                  <dd className="mt-0.5 text-small text-ink/75">{fact.small}</dd>
-                </div>
+        <section aria-label="At a glance" className={`border-b border-rule ${gutter}`}>
+          <dl className={`${wrap} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`}>
+            {facts.map((fact, index) => (
+              <div
+                key={fact.big}
+                className={`border-rule py-6 text-[0.9375rem] leading-[1.6] sm:pr-6 ${FACT_CELL[index]}`}
+              >
+                <fact.icon className={`mb-3 h-[1.125rem] w-[1.125rem] ${fact.tone}`} strokeWidth={1.75} aria-hidden="true" />
+                <dt className="inline font-medium text-ink">{fact.big}</dt>{" "}
+                <dd className="inline text-ink/70">{fact.small}</dd>
               </div>
             ))}
           </dl>
@@ -231,7 +241,7 @@ export default function Home() {
         {/* The four skills, each shown as a piece of its real screen */}
         <section id="skills" aria-labelledby="skills-title" className={`scroll-mt-20 ${section}`}>
           <div className={wrap}>
-            <h2 id="skills-title" className={`max-w-2xl ${h2}`}>Every part of the exam, practised the way it is tested.</h2>
+            <h2 id="skills-title" className={`max-w-xl ${h2}`}>Every part of the exam, practised the way it is tested.</h2>
             <Reveal as="div" className={`${after} grid gap-5 md:grid-cols-2`}>
               <SkillCard icon={Headphones} name="Listening" tone="bg-listen text-white" tint="bg-[#f6f2fe]" text="Phone messages and announcements, read in clear, natural voices.">
                 <div className="flex items-center gap-4">
@@ -306,7 +316,7 @@ export default function Home() {
         {/* Writing feedback: the product's most teacher-like moment */}
         <section id="feedback" aria-labelledby="feedback-title" className={`border-t border-rule bg-paper ${section}`}>
           <div className={wrap}>
-            <h2 id="feedback-title" className={`max-w-2xl ${h2}`}>Mistakes marked the way a teacher marks them.</h2>
+            <h2 id="feedback-title" className={`max-w-xl ${h2}`}>Mistakes marked the way a teacher marks them.</h2>
             <p className={lead}>
               Writing comes back with the codes ESOL teachers use, so learners can find each mistake and fix it themselves.
               Tap a mark for a hint, or see the correction.
@@ -332,7 +342,7 @@ export default function Home() {
 
               <div className="space-y-5">
                 <div className="rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
-                  <p className="text-lg font-medium">What the task asked for</p>
+                  <p className="text-base font-medium">What the task asked for</p>
                   <ul className="mt-4 space-y-3">
                     {criteria.map((item) => (
                       <li key={item.text} className="flex items-center justify-between gap-3 text-body">
@@ -378,7 +388,7 @@ export default function Home() {
           <Reveal as="div" className={`relative ${wrap} grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start lg:gap-16`}>
             <div>
               <h2 className={`max-w-md ${h2}`}>Full mock exams, marked for you.</h2>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-white/75">
+              <p className="mt-3 max-w-md text-[0.9375rem] leading-[1.6] text-white/75">
                 All four skills in one sitting, with a timer like the real thing. Reading and listening are marked
                 the moment you finish. Writing and speaking get feedback on the points you covered.
               </p>
@@ -559,7 +569,7 @@ export default function Home() {
                     {question}
                     <span aria-hidden="true" className="text-2xl font-normal text-ink/75 transition-transform duration-300 group-open:rotate-45">+</span>
                   </summary>
-                  <p className="max-w-2xl pb-5 text-body text-ink/80">{answer}</p>
+                  <p className="max-w-2xl pb-5 text-body text-ink/70">{answer}</p>
                 </details>
               ))}
             </div>
@@ -574,7 +584,7 @@ export default function Home() {
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-4 lg:grid-cols-12">
             <div className="sm:col-span-4 lg:col-span-4">
               <Logo />
-              <p className="mt-4 max-w-[30ch] font-display text-lg leading-snug tracking-[-0.02em] lg:text-xl">ESOL practice and classroom tools</p>
+              <p className="mt-4 max-w-[30ch] font-display text-base leading-snug tracking-[-0.02em]">ESOL practice and classroom tools</p>
             </div>
             {[
               { title: "Exams", links: [["#mock-tests", "Mock exams"], ["#levels", "Levels"], ["#try", "Try a question"]] },

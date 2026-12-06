@@ -174,8 +174,8 @@ export const Users = () => {
           {/* Total Users */}
           <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-xs font-medium text-slate-500">Total Users</span>
-              <span className="text-2xl font-semibold text-slate-900 tracking-tight mt-1">
+              <span className="text-sm font-medium text-shell-secondary">Total Users</span>
+              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
                 {summary.totalUsers}
               </span>
             </div>
@@ -187,8 +187,8 @@ export const Users = () => {
           {/* Students */}
           <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-xs font-medium text-slate-500">Students</span>
-              <span className="text-2xl font-semibold text-slate-900 tracking-tight mt-1">
+              <span className="text-sm font-medium text-shell-secondary">Students</span>
+              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
                 {summary.totalStudents}
               </span>
             </div>
@@ -200,8 +200,8 @@ export const Users = () => {
           {/* Teachers */}
           <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-xs font-medium text-slate-500">Teachers</span>
-              <span className="text-2xl font-semibold text-slate-900 tracking-tight mt-1">
+              <span className="text-sm font-medium text-shell-secondary">Teachers</span>
+              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
                 {summary.totalTeachers}
               </span>
             </div>
@@ -213,8 +213,8 @@ export const Users = () => {
           {/* Active Users */}
           <div className="bg-white rounded-xl border border-slate-200/70 p-4 sm:p-5 shadow-none flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-xs font-medium text-slate-500">Active Users</span>
-              <span className="text-2xl font-semibold text-slate-900 tracking-tight mt-1">
+              <span className="text-sm font-medium text-shell-secondary">Active Users</span>
+              <span className="text-[2rem] font-semibold text-shell-ink tracking-[-0.02em] tabular-nums mt-1">
                 {summary.activeUsers}
               </span>
             </div>

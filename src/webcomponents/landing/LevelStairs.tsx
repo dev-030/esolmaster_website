@@ -38,7 +38,7 @@ export const LevelStairs = () => {
                 }`}
               >
                 {on && (
-                  <span aria-hidden="true" className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap font-hand text-2xl text-margin-red">
+                  <span aria-hidden="true" className="lp-ink absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap font-hand text-2xl text-margin-red">
                     you?
                   </span>
                 )}

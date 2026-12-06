@@ -43,7 +43,7 @@ export const PendingTaskPanel = () => {
     <section aria-labelledby="pending-heading" className="flex h-full flex-col overflow-hidden rounded-xl border border-shell-border bg-shell-surface">
       <div className="flex items-center gap-2.5 border-b border-shell-border px-5 py-4">
         <Inbox strokeWidth={1.75} className="h-[18px] w-[18px] text-shell-muted" />
-        <h2 id="pending-heading" className="text-sm font-semibold text-shell-ink">Waiting for approval</h2>
+        <h2 id="pending-heading" className="text-[0.9375rem] font-semibold text-shell-ink">Waiting for approval</h2>
         {!isLoading && (
           <span className={`rounded-full px-2 py-0.5 text-overline font-semibold tabular-nums ${total > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-shell-subtle text-shell-secondary"}`}>{total}</span>
         )}

@@ -189,7 +189,7 @@ export const Navbar = () => {
   const fullName = `${myProfile?.firstName ?? ""} ${myProfile?.lastName ?? ""}`.trim();
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-shell-border bg-shell-surface/90 px-4 backdrop-blur sm:px-6 lg:px-8">
+    <header className="font-display sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b lg:h-[72px] border-shell-border bg-shell-surface/90 px-4 backdrop-blur sm:px-6 lg:px-8">
       <MobileMenuButton />
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
@@ -213,7 +213,7 @@ export const Navbar = () => {
               </AvatarFallback>
             </Avatar>
             <span className="hidden text-left sm:block">
-              <span className="block max-w-[140px] truncate text-ui font-semibold leading-tight text-shell-ink">{fullName || "Account"}</span>
+              <span className="block max-w-[140px] truncate text-sm font-semibold leading-tight text-shell-ink">{fullName || "Account"}</span>
               <span className="block text-xs capitalize leading-tight text-shell-muted">{role}</span>
             </span>
             <ChevronDown className="h-3.5 w-3.5 text-shell-muted" />

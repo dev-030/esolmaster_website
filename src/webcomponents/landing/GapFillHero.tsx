@@ -112,14 +112,14 @@ export const GapFillHero = () => {
 
       <div className={`relative ${wrap} grid grid-cols-1 items-center gap-12 pb-20 pt-14 md:pt-24 lg:grid-cols-[minmax(0,1fr)_25rem] lg:pb-28 xl:grid-cols-[minmax(0,1fr)_30rem]`}>
         <div>
-        <p className="font-hand text-[1.625rem] leading-none text-margin-red sm:text-[1.875rem]">Fill the gap:</p>
+        <p className="lp-ink font-hand text-[1.625rem] leading-none text-margin-red sm:text-[1.875rem]" style={d(100)}>Fill the gap:</p>
 
-        <h1 className={`mt-3 max-w-4xl text-ink ${h1}`}>
+        <h1 className={`lp-rise mt-3 max-w-3xl text-ink ${h1}`} style={d(250)}>
           I want to{" "}
           <span className="relative inline-block min-w-[3.6ch] text-center align-baseline">
             <span aria-live="polite">
               {chosen ? (
-                <span className={chosen.text}>{chosen.word}</span>
+                <span key={chosen.word} className={`lp-ink inline-block ${chosen.text}`}>{chosen.word}</span>
               ) : (
                 <>
                   {/* Invisible placeholder keeps the blank word-sized; screen readers hear "blank". */}
@@ -135,7 +135,7 @@ export const GapFillHero = () => {
           English with confidence.
         </h1>
 
-        <div role="group" aria-label="Choose a word for the gap" className="mt-8 flex flex-wrap gap-2.5">
+        <div role="group" aria-label="Choose a word for the gap" className="lp-rise mt-8 flex flex-wrap gap-2.5" style={d(400)}>
           {SKILLS.map((skill) => {
             const active = chosen?.word === skill.word;
             return (
@@ -154,13 +154,15 @@ export const GapFillHero = () => {
           })}
         </div>
 
-        <p key={chosen?.word ?? "intro"} className="mt-6 min-h-[5.5rem] max-w-xl text-lg leading-relaxed lg:text-xl text-ink/80 animate-in fade-in duration-300 motion-reduce:animate-none sm:min-h-[3.5rem]">
+        <div className="lp-rise" style={d(520)}>
+        <p key={chosen?.word ?? "intro"} className="mt-5 min-h-[6rem] max-w-xl text-base leading-normal text-ink/70 animate-in fade-in duration-300 motion-reduce:animate-none sm:min-h-[3rem]">
           {chosen
             ? chosen.detail
             : "ESOL practice for adults learning English for life and work in the UK. Take full mock exams, see your marks straight away, and do the work your teacher sets."}
         </p>
+        </div>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="lp-rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={d(640)}>
           <Link
             href="/signup"
             className={primaryButton}

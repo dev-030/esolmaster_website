@@ -364,7 +364,7 @@ export const LocalTaskPreview = ({
       {/* Header Bar */}
       <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-shell-border">
         <div className="flex items-center gap-2.5 flex-wrap">
-          <h1 className="text-xl font-semibold text-shell-ink tracking-tight">
+          <h1 className="text-page font-medium tracking-[-0.02em] text-shell-ink">
             {title || "Untitled Activity"}
           </h1>
           <span className="px-3 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20 flex items-center gap-1.5 shadow-none">
